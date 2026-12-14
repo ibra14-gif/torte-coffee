@@ -429,10 +429,6 @@ footer h3{font-size:1rem;letter-spacing:0;margin-bottom:18px}
   display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
 .foot-bottom .tag{font-weight:800;font-size:1.1rem}
 .foot-bottom .copy{color:rgba(255,255,255,.88);font-size:.94rem}
-.to-top{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.16);
-  border:1.5px solid rgba(255,255,255,.55);color:#fff;border-radius:999px;padding:11px 20px;
-  font-weight:700;cursor:pointer;min-height:48px}
-.to-top:hover{background:rgba(255,255,255,.3)}
 .companion{position:fixed;right:18px;z-index:40;width:60px;height:60px;border-radius:50%;background:#fff;
   border:2.5px solid rgba(31,180,210,.5);display:grid;place-items:center;cursor:pointer;
   box-shadow:0 16px 34px rgba(15,76,79,.28);opacity:1;pointer-events:auto;
@@ -991,12 +987,11 @@ footer h3{font-size:1rem;letter-spacing:0;margin-bottom:18px}
     <div class="foot-bottom">
       <span class="tag">More Calm and Focus.</span>
       <span class="copy">© 2026 Torte Coffee. Semua hak dilindungi. · #TORTETODAY</span>
-      <button class="to-top" type="button" data-totop>Kembali ke atas ↑</button>
     </div>
   </div>
 </footer>
 
-<button class="companion" id="companion" type="button" data-totop aria-label="Kembali ke atas bersama penyu Torte">
+<button class="companion" id="companion" type="button" aria-label="Kembali ke atas bersama penyu Torte">
   <svg aria-hidden="true"><use href="#torte-turtle"/></svg>
 </button>
 
@@ -1250,9 +1245,7 @@ footer h3{font-size:1rem;letter-spacing:0;margin-bottom:18px}
   window.addEventListener("scroll", function(){
     companion.classList.toggle("show", window.scrollY > 640);
   }, {passive:true});
-  document.querySelectorAll("[data-totop]").forEach(function(el){
-    el.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
-  });
+  companion.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
 })();
 </script>
 </body>
