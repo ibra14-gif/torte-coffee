@@ -245,12 +245,11 @@ section{padding:clamp(52px,7vw,92px) 0}
 @media (max-width:880px){.halal-panel{grid-template-columns:1fr}}
 .halal-panel .photo{border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
 .halal-panel .photo img{aspect-ratio:16/10.5;object-fit:cover;width:100%}
-.cert-box{display:flex;align-items:center;gap:20px;max-width:540px;color:#fff;border-radius:20px;
-  padding:22px 26px;margin-top:26px;box-shadow:0 18px 36px rgba(11,127,156,.28);
-  background:radial-gradient(320px 200px at 108% -20%,rgba(37,189,180,.55),transparent 62%),
-  linear-gradient(135deg,#0b6b7a,var(--turq-ink) 55%,#1593ad)}
-.cert-box .halal-logo{width:62px;height:82px;flex:none;color:#fff}
-.cert-box small{display:block;color:rgba(255,255,255,.92);font-size:1rem;font-weight:600;margin-bottom:2px}
+.cert-box{display:flex;align-items:center;gap:20px;max-width:540px;color:var(--deep);border-radius:20px;
+  padding:20px 26px;margin-top:26px;border:1.5px solid rgba(31,180,210,.35);
+  background:linear-gradient(120deg,var(--sky),#e3f6ef 58%,var(--sand))}
+.cert-box .halal-logo{width:62px;height:82px;flex:none;color:var(--turq-ink)}
+.cert-box small{display:block;color:var(--muted);font-size:1rem;font-weight:600;margin-bottom:2px}
 .cert-box strong{font-size:clamp(1.08rem,2.4vw,1.32rem);font-weight:800;letter-spacing:.02em;line-height:1.25;word-break:break-all}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 @media (max-width:820px){.gallery{grid-template-columns:1fr;max-width:480px;margin-inline:auto}}
@@ -426,12 +425,11 @@ footer h3{font-size:1rem;letter-spacing:0;margin-bottom:18px}
 .foot-contact small{display:block;color:rgba(255,255,255,.82)}
 .foot-contact a,.foot-contact strong{font-weight:700;text-decoration:none}
 .foot-contact a:hover{text-decoration:underline}
-.foot-halal .cert-box{margin-top:0;padding:16px 18px;gap:12px;border:1.5px solid rgba(255,255,255,.4);
-  background:radial-gradient(260px 170px at 108% -20%,rgba(37,189,180,.5),transparent 62%),
-  linear-gradient(135deg,rgba(6,63,75,.72),rgba(11,107,122,.72));box-shadow:none}
-.foot-halal .cert-box .halal-logo{width:44px;height:58px}
-.foot-halal .cert-box small{font-size:.92rem}
-.foot-halal .cert-box strong{font-size:.9rem;letter-spacing:0;white-space:nowrap}
+.foot-halal .cert-box{margin-top:0;padding:2px 0 0;gap:16px;border:0;border-radius:0;
+  background:transparent;color:#fff;max-width:none}
+.foot-halal .cert-box .halal-logo{width:46px;height:61px;color:#fff}
+.foot-halal .cert-box small{font-size:.92rem;color:rgba(255,255,255,.82)}
+.foot-halal .cert-box strong{font-size:.94rem;letter-spacing:0;white-space:nowrap;color:#fff}
 .foot-bottom{border-top:1px solid rgba(255,255,255,.3);padding:22px 0 calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
 .foot-bottom .tag{font-weight:800;font-size:1.1rem}
