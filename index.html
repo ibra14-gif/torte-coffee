@@ -112,8 +112,12 @@ section{padding:clamp(52px,7vw,92px) 0}
 .hero-card p strong{color:var(--ink)}
 .hero-card .row{display:flex;flex-wrap:wrap;gap:10px}
 .hero-card .btn{min-height:48px;padding:11px 20px}
-.halal-sticker{display:inline-block;margin-top:16px;background:var(--pink-ink);color:#fff;font-weight:800;
-  font-size:.78rem;letter-spacing:.07em;border-radius:999px;padding:7px 14px;border:2px dashed rgba(255,255,255,.75)}
+.halal-sticker{display:inline-flex;align-items:center;gap:9px;margin-top:16px;
+  background:linear-gradient(120deg,var(--sky),#e3f6ef 58%,var(--sand));color:var(--deep);
+  font-weight:700;font-size:.92rem;border-radius:999px;padding:7px 16px 7px 8px;
+  border:1.5px solid rgba(31,180,210,.35)}
+.halal-sticker .h-ico{width:28px;height:28px;border-radius:50%;background:#fff;flex:none;
+  display:grid;place-items:center;color:var(--teal);box-shadow:0 4px 10px rgba(15,76,79,.1)}
 @media (max-width:760px){
   .hero-panel{min-height:800px}
   .hero-brand{top:24px;left:24px}.hero-brand svg{width:46px;height:46px}.hero-brand .hb-text{font-size:1.6rem}
@@ -499,7 +503,7 @@ footer h3{font-size:1rem;letter-spacing:0;margin-bottom:18px}
             <a class="btn btn-turq" href="#/menu">Lihat Menu</a>
             <a class="btn btn-ghost" href="#/cabang">Cari Cabang</a>
           </div>
-          <span class="halal-sticker">CERTIFIED HALAL</span>
+          <span class="halal-sticker"><span class="h-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg></span>Certified Halal</span>
         </div>
       </div>
     </div>
