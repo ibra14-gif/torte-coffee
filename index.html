@@ -245,10 +245,13 @@ section{padding:clamp(52px,7vw,92px) 0}
 @media (max-width:880px){.halal-panel{grid-template-columns:1fr}}
 .halal-panel .photo{border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
 .halal-panel .photo img{aspect-ratio:16/10.5;object-fit:cover;width:100%}
-.cert-box{display:inline-flex;align-items:center;gap:16px;background:var(--sky);border-radius:18px;padding:16px 22px;margin-top:26px}
-.cert-box .c-ico{width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--teal);flex:none}
-.cert-box small{display:block;color:var(--muted);font-size:.88rem}
-.cert-box strong{font-size:1.12rem;letter-spacing:.01em;word-break:break-all}
+.cert-box{display:flex;align-items:center;gap:20px;max-width:540px;color:#fff;border-radius:20px;
+  padding:22px 26px;margin-top:26px;box-shadow:0 18px 36px rgba(11,127,156,.28);
+  background:radial-gradient(320px 200px at 108% -20%,rgba(37,189,180,.55),transparent 62%),
+  linear-gradient(135deg,#0b6b7a,var(--turq-ink) 55%,#1593ad)}
+.cert-box .halal-logo{width:62px;height:82px;flex:none;color:#fff}
+.cert-box small{display:block;color:rgba(255,255,255,.92);font-size:1rem;font-weight:600;margin-bottom:2px}
+.cert-box strong{font-size:clamp(1.08rem,2.4vw,1.32rem);font-weight:800;letter-spacing:.02em;line-height:1.25;word-break:break-all}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 @media (max-width:820px){.gallery{grid-template-columns:1fr;max-width:480px;margin-inline:auto}}
 .gallery a{position:relative;border-radius:26px;overflow:hidden;display:block;box-shadow:0 16px 36px rgba(15,76,79,.14)}
@@ -423,20 +426,16 @@ footer h3{font-size:1rem;letter-spacing:0;margin-bottom:18px}
 .foot-contact small{display:block;color:rgba(255,255,255,.82)}
 .foot-contact a,.foot-contact strong{font-weight:700;text-decoration:none}
 .foot-contact a:hover{text-decoration:underline}
-.foot-halal .cert-box{background:rgba(255,255,255,.16);margin-top:0}
-.foot-halal .cert-box small{color:rgba(255,255,255,.85)}
+.foot-halal .cert-box{margin-top:0;padding:16px 18px;gap:12px;border:1.5px solid rgba(255,255,255,.4);
+  background:radial-gradient(260px 170px at 108% -20%,rgba(37,189,180,.5),transparent 62%),
+  linear-gradient(135deg,rgba(6,63,75,.72),rgba(11,107,122,.72));box-shadow:none}
+.foot-halal .cert-box .halal-logo{width:44px;height:58px}
+.foot-halal .cert-box small{font-size:.92rem}
+.foot-halal .cert-box strong{font-size:.9rem;letter-spacing:0;white-space:nowrap}
 .foot-bottom{border-top:1px solid rgba(255,255,255,.3);padding:22px 0 calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
 .foot-bottom .tag{font-weight:800;font-size:1.1rem}
 .foot-bottom .copy{color:rgba(255,255,255,.88);font-size:.94rem}
-.companion{position:fixed;right:18px;z-index:40;width:60px;height:60px;border-radius:50%;background:#fff;
-  border:2.5px solid rgba(31,180,210,.5);display:grid;place-items:center;cursor:pointer;
-  box-shadow:0 16px 34px rgba(15,76,79,.28);opacity:1;pointer-events:auto;
-  transition:opacity .3s,transform .3s;
-  bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.companion svg{width:46px;height:46px;color:var(--turq)}
-.companion.show{opacity:1;pointer-events:auto;transform:none}
-@media (prefers-reduced-motion:reduce){.companion{transition:none}}
 </style>
 </head>
 <body id="atas">
@@ -458,6 +457,18 @@ footer h3{font-size:1rem;letter-spacing:0;margin-bottom:18px}
 <path d="M39 4 L35 18"/><rect x="13" y="18" width="38" height="7" rx="3.5"/>
 <path d="M16.5 25 L21.5 57.5 Q22.2 61 26 61 H38 Q41.8 61 42.5 57.5 L47.5 25"/></g>
 <ellipse cx="32" cy="44" rx="8" ry="10" fill="currentColor"/><circle cx="32" cy="31.5" r="3.4" fill="currentColor"/></symbol>
+<symbol id="halal-indonesia" viewBox="0 0 76 100">
+<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M38 3 C34.5 15 19 29 18 44 V57 Q18 67 28 67 H48 Q58 67 58 57 V44 C57 29 41.5 15 38 3 Z"/>
+<path d="M26 67 V45 C26 37 31 30 35 24"/>
+<path d="M33 67 V38 C33 31 37 25 41 20"/>
+<path d="M42 67 V34 C42 28 46 23 50 19"/>
+<path d="M50 67 V44 C50 39 53 35 55 32"/>
+<path d="M23 60 C32 52 42 41 48 29"/>
+</g>
+<text x="38" y="85" text-anchor="middle" fill="currentColor" font-family="inherit" font-size="15" font-weight="800" letter-spacing="2.5">HALAL</text>
+<text x="38" y="97" text-anchor="middle" fill="currentColor" font-family="inherit" font-size="7.5" font-weight="700" letter-spacing="3">INDONESIA</text>
+</symbol>
 </defs></svg>
 
 <header class="site-header">
@@ -635,8 +646,8 @@ footer h3{font-size:1rem;letter-spacing:0;margin-bottom:18px}
         <h2>Sertifikasi halal</h2>
         <p class="lede" style="margin-top:18px">Pesan apa pun dengan tenang. Torte Coffee sudah Certified Halal, jadi teman singgahmu aman dinikmati siapa saja, kapan saja.</p>
         <div class="cert-box">
-          <span class="c-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg></span>
-          <span><small>Nomor sertifikat halal</small><strong>ID33110035266021125</strong></span>
+          <svg class="halal-logo" role="img" aria-label="Logo Halal Indonesia"><use href="#halal-indonesia"/></svg>
+          <span><small>Nomor sertifikat</small><strong>ID33110035266021125</strong></span>
         </div>
       </div>
     </div>
@@ -979,8 +990,8 @@ footer h3{font-size:1rem;letter-spacing:0;margin-bottom:18px}
       <div class="foot-halal">
         <h3>Sertifikasi halal</h3>
         <div class="cert-box">
-          <span class="c-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg></span>
-          <span><small>Nomor sertifikat halal</small><strong>ID33110035266021125</strong></span>
+          <svg class="halal-logo" role="img" aria-label="Logo Halal Indonesia"><use href="#halal-indonesia"/></svg>
+          <span><small>Nomor sertifikat</small><strong>ID33110035266021125</strong></span>
         </div>
       </div>
     </div>
@@ -990,10 +1001,6 @@ footer h3{font-size:1rem;letter-spacing:0;margin-bottom:18px}
     </div>
   </div>
 </footer>
-
-<button class="companion" id="companion" type="button" aria-label="Kembali ke atas bersama penyu Torte">
-  <svg aria-hidden="true"><use href="#torte-turtle"/></svg>
-</button>
 
 <script>
 (function(){
@@ -1240,12 +1247,6 @@ footer h3{font-size:1rem;letter-spacing:0;margin-bottom:18px}
   var hour = new Date().getHours();
   setMode(hour>=19 || hour<5 ? "lembur" : (hour>=11 && hour<16 ? "santai" : "fokus"), false);
 
-  /* kembali ke atas */
-  var companion = document.getElementById("companion");
-  window.addEventListener("scroll", function(){
-    companion.classList.toggle("show", window.scrollY > 640);
-  }, {passive:true});
-  companion.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
 })();
 </script>
 </body>
