@@ -202,34 +202,24 @@ function updateWordScrubs() {
   });
 }
 
-/* ---------- 4. Adegan Penyu & Ombak Pantai Scroll-Scrub ---------- */
+/* ---------- 4. Tiga Garis Ombak Simetris + Penyu Torte ---------- */
 function initWaveJourney() {
   waveItems = [];
   document.querySelectorAll("[data-wave-journey]").forEach((root) => {
     const svg = root.querySelector(".wave-journey-svg");
-    const activePath = root.querySelector(".wave-active");
-    const glowPath = root.querySelector(".wave-glow");
-    const foamPath = root.querySelector(".wave-foam");
-    const secondaryPath = root.querySelector(".wave-secondary");
-    const cloudA = root.querySelector(".wave-cloud--a");
-    const cloudB = root.querySelector(".wave-cloud--b");
-    const swell = root.querySelector(".wave-swell");
+    const midPath = root.querySelector(".wave-active--mid");
+    const activePaths = Array.from(root.querySelectorAll(".wave-active"));
     const swimmer = root.querySelector(".wave-swimmer");
-    if (!svg || !activePath || !swimmer || typeof activePath.getTotalLength !== "function") {
+    if (!svg || !midPath || !swimmer || typeof midPath.getTotalLength !== "function") {
       return;
     }
     waveItems.push({
       root,
       svg,
-      activePath,
-      glowPath,
-      foamPath,
-      secondaryPath,
-      cloudA,
-      cloudB,
-      swell,
+      midPath,
+      activePaths,
       swimmer,
-      totalLen: activePath.getTotalLength()
+      totalLen: midPath.getTotalLength()
     });
   });
 }
@@ -238,20 +228,7 @@ function updateWaveJourneys() {
   if (waveItems.length === 0) return;
   const vh = window.innerHeight || 800;
 
-  waveItems.forEach((item) => {
-    const {
-      root,
-      svg,
-      activePath,
-      glowPath,
-      foamPath,
-      secondaryPath,
-      cloudA,
-      cloudB,
-      swell,
-      swimmer,
-      totalLen
-    } = item;
+  waveItems.forEach(({ root, svg, midPath, activePaths, swimmer, totalLen }) => {
     const view = root.closest(".view");
     if (view && !view.classList.contains("active")) return;
 
@@ -259,7 +236,7 @@ function updateWaveJourneys() {
     if (svgRect.width === 0 || svgRect.height === 0) return;
 
     const reduced = prefersReduced();
-    let progress = 0.52;
+    let progress = 0.5;
 
     if (!reduced) {
       const rect = root.getBoundingClientRect();
@@ -268,33 +245,26 @@ function updateWaveJourneys() {
       progress = clamp((start - rect.top) / (start - end), 0, 1);
 
       const offset = (1 - progress).toFixed(4);
-      activePath.style.strokeDashoffset = offset;
-      if (glowPath) glowPath.style.strokeDashoffset = offset;
-      if (foamPath) foamPath.style.strokeDashoffset = offset;
-      if (secondaryPath) {
-        secondaryPath.style.strokeDashoffset = (1 - clamp(progress * 0.94, 0, 1)).toFixed(4);
-      }
-
-      if (cloudA) cloudA.style.transform = `translateX(${((progress - 0.5) * 42).toFixed(1)}px)`;
-      if (cloudB) cloudB.style.transform = `translateX(${((0.5 - progress) * 34).toFixed(1)}px)`;
-      if (swell) swell.style.transform = `translateX(${((progress - 0.5) * -18).toFixed(1)}px)`;
+      activePaths.forEach((p) => {
+        p.style.strokeDashoffset = offset;
+      });
     }
 
     const len = progress * totalLen;
-    const pt = activePath.getPointAtLength(len);
-    const ptNext = activePath.getPointAtLength(Math.min(totalLen, len + 10));
-    const ptPrev = activePath.getPointAtLength(Math.max(0, len - 10));
+    const pt = midPath.getPointAtLength(len);
+    const ptNext = midPath.getPointAtLength(Math.min(totalLen, len + 10));
+    const ptPrev = midPath.getPointAtLength(Math.max(0, len - 10));
 
     const scaleX = svgRect.width / 1200;
-    const scaleY = svgRect.height / 132;
+    const scaleY = svgRect.height / 116;
     const px = pt.x * scaleX;
     const py = pt.y * scaleY;
 
     const dx = (ptNext.x - ptPrev.x) * scaleX;
     const dy = (ptNext.y - ptPrev.y) * scaleY;
     const tangent = (Math.atan2(dy, dx) * 180) / Math.PI;
-    const swimBob = reduced ? 0 : Math.sin(progress * Math.PI * 5) * 4.5;
-    const angle = clamp(tangent + swimBob, -18, 18);
+    const swimBob = reduced ? 0 : Math.sin(progress * Math.PI * 4) * 3.5;
+    const angle = clamp(tangent + swimBob, -16, 16);
 
     swimmer.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) rotate(${angle.toFixed(1)}deg)`;
   });

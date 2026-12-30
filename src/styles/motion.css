@@ -174,22 +174,16 @@ body.is-tab-hidden .status-dot {
   transition: opacity 0.14s linear;
 }
 
-/* ---------- 5. Adegan Penyu & Ombak Pantai Scroll-Scrub ---------- */
+/* ---------- 5. Tiga Garis Ombak Simetris + Penyu Torte ---------- */
 .wave-journey {
-  padding-block: 10px 6px;
+  padding-block: 8px;
   overflow: hidden;
-  background: linear-gradient(
-    180deg,
-    rgba(217, 244, 250, 0.34) 0%,
-    rgba(251, 253, 252, 0.92) 72%,
-    rgba(253, 240, 210, 0.28) 100%
-  );
-  border-block: 1px solid rgba(31, 180, 210, 0.08);
+  background: transparent;
 }
 
 .wave-journey-track {
   position: relative;
-  height: 128px;
+  height: 116px;
   width: 100%;
 }
 
@@ -200,45 +194,8 @@ body.is-tab-hidden .status-dot {
   overflow: visible;
 }
 
-.wave-sun {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: sun-breathe 6.5s ease-in-out infinite alternate;
-}
-
-@keyframes sun-breathe {
-  from {
-    opacity: 0.9;
-    transform: scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1.06);
-  }
-}
-
-.wave-cloud {
-  will-change: transform;
-}
-
-.wave-swell {
-  will-change: transform;
-}
-
-.wave-base {
-  stroke: rgba(31, 180, 210, 0.2);
-}
-
-.wave-secondary {
-  stroke: rgba(37, 189, 180, 0.44);
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-}
-
-.wave-glow {
-  stroke: rgba(123, 224, 242, 0.34);
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
+.wave-track {
+  stroke: rgba(31, 180, 210, 0.16);
 }
 
 .wave-active {
@@ -246,23 +203,17 @@ body.is-tab-hidden .status-dot {
   stroke-dashoffset: 1;
 }
 
-.wave-foam {
-  stroke-dasharray: 0.018 0.032;
-  stroke-dashoffset: 1;
-  opacity: 0.85;
-}
-
 .wave-swimmer {
   position: absolute;
   top: 0;
   left: 0;
-  width: 56px;
-  height: 56px;
-  margin-left: -28px;
-  margin-top: -28px;
+  width: 76px;
+  height: 76px;
+  margin-left: -38px;
+  margin-top: -38px;
   color: var(--turq-ink);
-  filter: drop-shadow(0 8px 14px rgba(11, 127, 156, 0.26));
-  transform: translate3d(16px, 80px, 0) rotate(0deg);
+  filter: drop-shadow(0 8px 16px rgba(11, 127, 156, 0.24));
+  transform: translate3d(20px, 58px, 0) rotate(0deg);
   pointer-events: none;
   will-change: transform;
 }
@@ -274,75 +225,15 @@ body.is-tab-hidden .status-dot {
   transform: rotate(58deg);
 }
 
-.swimmer-bubbles {
-  position: absolute;
-  left: -18px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 24px;
-  height: 30px;
-  pointer-events: none;
-}
-
-.bubble {
-  position: absolute;
-  display: block;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1.5px solid rgba(31, 180, 210, 0.5);
-  animation: bubble-float 2.4s ease-in-out infinite;
-}
-
-.bubble--1 {
-  width: 8px;
-  height: 8px;
-  right: 2px;
-  top: 12px;
-  animation-delay: 0s;
-}
-
-.bubble--2 {
-  width: 6px;
-  height: 6px;
-  right: 11px;
-  top: 4px;
-  animation-delay: 0.6s;
-}
-
-.bubble--3 {
-  width: 5px;
-  height: 5px;
-  right: 14px;
-  top: 20px;
-  animation-delay: 1.2s;
-}
-
-@keyframes bubble-float {
-  0% {
-    opacity: 0;
-    transform: translate(0, 3px) scale(0.7);
-  }
-  45% {
-    opacity: 0.95;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-10px, -11px) scale(1.1);
-  }
-}
-
 @media (max-width: 640px) {
   .wave-journey-track {
-    height: 92px;
+    height: 82px;
   }
   .wave-swimmer {
-    width: 40px;
-    height: 40px;
-    margin-left: -20px;
-    margin-top: -20px;
-  }
-  .swimmer-bubbles {
-    left: -14px;
+    width: 54px;
+    height: 54px;
+    margin-left: -27px;
+    margin-top: -27px;
   }
 }
 
@@ -382,8 +273,6 @@ body.is-tab-hidden .status-dot {
   }
 }
 
-body.is-tab-hidden .wave-sun,
-body.is-tab-hidden .bubble,
 body.is-tab-hidden .fw-back,
 body.is-tab-hidden .fw-front {
   animation-play-state: paused;
@@ -613,24 +502,15 @@ body.is-tab-hidden .fw-front {
     transition: none;
   }
 
-  .wave-active,
-  .wave-glow,
-  .wave-secondary {
+  .wave-active {
     stroke-dashoffset: 0;
   }
 
-  .wave-foam {
-    stroke-dashoffset: 0;
-  }
-
-  .wave-sun,
-  .bubble,
   .fw-back,
   .fw-front {
     animation: none;
   }
 
-  .swimmer-bubbles,
   .water-ripple {
     display: none;
   }
