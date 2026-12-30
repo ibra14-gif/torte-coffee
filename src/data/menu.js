@@ -88,9 +88,7 @@ export const MENU_ITEMS = [
     price: 20000,
     priceLabel: "20K",
     category: "kopi",
-    group: "Coffee",
-    image: "./assets/images/menu/americano.webp",
-    alt: "Segelas es kopi hitam Torte dipegang di atas meja kayu"
+    group: "Coffee"
   },
   {
     id: "piccolo",
@@ -130,9 +128,7 @@ export const MENU_ITEMS = [
     price: 27000,
     priceLabel: "27K",
     category: "kopi",
-    group: "Coffee",
-    image: "./assets/images/menu/latte.webp",
-    alt: "Segelas es kopi susu Torte di meja kayu"
+    group: "Coffee"
   },
   {
     id: "classic-affogato",
@@ -160,8 +156,8 @@ export const MENU_ITEMS = [
     category: "kopi",
     group: "Signature Coffee",
     badge: "Signature",
-    image: "./assets/images/menu/torte-latte.webp",
-    alt: "Dua gelas es kopi Torte di meja kayu cabang Demangan",
+    image: "./assets/images/menu/torte-latte.jpg",
+    alt: "Segelas es kopi susu Torte Latte berlapis espresso dan susu di meja kayu oak terang",
     description: "Signature Torte. Creamy, seimbang, setia sampai halaman terakhir."
   },
   {
@@ -188,8 +184,8 @@ export const MENU_ITEMS = [
     category: "kopi",
     group: "Signature Coffee",
     badge: "Signature",
-    image: "./assets/images/menu/creamy-butterscotch.webp",
-    alt: "Tangan memegang segelas es kopi signature Torte berlatar biru",
+    image: "./assets/images/menu/creamy-butterscotch.jpg",
+    alt: "Segelas es kopi Creamy Butterscotch dengan lelehan karamel keemasan di meja kayu kafe",
     description: "Manis gurih karamel. Sekali coba, susah pindah."
   },
   {
@@ -217,8 +213,8 @@ export const MENU_ITEMS = [
     priceLabel: "27K",
     category: "nonkopi",
     group: "Milk Base",
-    image: "./assets/images/menu/matcha-latte.webp",
-    alt: "Cup es matcha Torte dipegang di dalam kafe"
+    image: "./assets/images/menu/matcha-latte.jpg",
+    alt: "Segelas es Matcha Latte hijau zamrud berlapis susu dingin di atas meja kayu kafe"
   },
   {
     id: "chocolate-cioccolatta",
@@ -270,8 +266,8 @@ export const MENU_ITEMS = [
     category: "nonkopi",
     group: "Ice Blend & Milkshake",
     badge: "Ice Blend",
-    image: "./assets/images/menu/rich-matcha-float.webp",
-    alt: "Segelas es matcha hijau Torte dipegang tangan",
+    image: "./assets/images/menu/rich-matcha-float.jpg",
+    alt: "Segelas es matcha hijau pekat dengan scoop es krim vanila dan taburan bubuk matcha",
     description: "Matcha pekat, float creamy. Segar tanpa drama."
   },
   {
@@ -298,8 +294,8 @@ export const MENU_ITEMS = [
     category: "nonkopi",
     group: "Ice Blend & Milkshake",
     badge: "Milkshake",
-    image: "./assets/images/menu/strawberry-cheesecake.webp",
-    alt: "Ilustrasi milkshake stroberi pink dengan whipped cream dan stroberi segar",
+    image: "./assets/images/menu/strawberry-cheesecake.jpg",
+    alt: "Milkshake stroberi pink pastel dengan whipped cream, remah biskuit keemasan, dan stroberi segar",
     description: "Stroberi rasa cheesecake. Manisnya pas buat rehat."
   },
   {
@@ -336,8 +332,8 @@ export const MENU_ITEMS = [
     category: "nonkopi",
     group: "Signature Drinks",
     badge: "Signature Drink",
-    image: "./assets/images/menu/lychee-rose-americano.webp",
-    alt: "Ilustrasi minuman es leci dengan kelopak mawar dan daun mint di latar turquoise",
+    image: "./assets/images/menu/lychee-rose-americano.jpg",
+    alt: "Minuman berlapis espresso dengan leci mawar berkilau, buah leci kupas, kelopak mawar, dan mint",
     description: "Americano bertemu leci dan mawar. Ringan, wangi, segar."
   },
   {
@@ -390,8 +386,8 @@ export const MENU_ITEMS = [
     category: "teh",
     group: "Artisan Tea",
     badge: "Artisan Tea",
-    image: "./assets/images/menu/milk-tea-series.webp",
-    alt: "Dua gelas milk tea artisan Torte berlatar teal",
+    image: "./assets/images/menu/milk-tea-series.jpg",
+    alt: "Segelas es artisan milk tea warna karamel krem dengan es batu kristal di meja kayu kafe",
     description: "Enam teh artisan: Osmanthus, Green Jasmine, Roasted Oolong, Peach Oolong, Da Hong Pao, Earl Grey."
   },
   {
@@ -401,8 +397,8 @@ export const MENU_ITEMS = [
     priceLabel: "23K",
     category: "teh",
     group: "Artisan Tea",
-    image: "./assets/images/menu/milk-tea-cloud.webp",
-    alt: "Milk Tea Cloud Torte dengan foam dan crumble di atasnya"
+    image: "./assets/images/menu/milk-tea-cloud.jpg",
+    alt: "Segelas es Milk Tea Cloud dengan lapisan foam cream cheese putih dan crumble karamel"
   },
   {
     id: "fresh-tea-series",
@@ -411,8 +407,8 @@ export const MENU_ITEMS = [
     priceLabel: "18K",
     category: "teh",
     group: "Artisan Tea",
-    image: "./assets/images/menu/fresh-tea-series.webp",
-    alt: "Dua gelas fresh tea artisan Torte berlatar krem"
+    image: "./assets/images/menu/fresh-tea-series.jpg",
+    alt: "Segelas es teh artisan amber keemasan dengan potongan persik dan daun teh segar"
   },
   {
     id: "fresh-tea-cloud",
@@ -421,8 +417,8 @@ export const MENU_ITEMS = [
     priceLabel: "18K",
     category: "teh",
     group: "Artisan Tea",
-    image: "./assets/images/menu/fresh-tea-cloud.webp",
-    alt: "Fresh Tea Cloud Torte dengan foam putih di atas teh amber"
+    image: "./assets/images/menu/fresh-tea-cloud.jpg",
+    alt: "Segelas es teh artisan amber dengan lapisan foam putih tebal lembut di atasnya"
   },
 
   /* ---------- Teh: Tea ---------- */
@@ -468,6 +464,8 @@ export const MENU_ITEMS = [
     category: "camilan",
     group: "Camilan",
     badge: "Camilan",
+    image: "./assets/images/menu/puding-karamel-purel.jpg",
+    alt: "Puding karamel custard halus berkilau saus amber di atas piring keramik krem minimalis",
     description: "Lembut, manis karamel. Penutup kecil yang membahagiakan."
   },
   {
@@ -478,8 +476,8 @@ export const MENU_ITEMS = [
     category: "camilan",
     group: "Camilan",
     badge: "Pastry",
-    image: "./assets/images/menu/croissant-cheese.webp",
-    alt: "Pastry keemasan Torte di piring kayu di atas meja kafe",
+    image: "./assets/images/menu/croissant-cheese.jpg",
+    alt: "Deretan croissant keemasan hangat di etalase kayu kafe yang cerah",
     description: "Renyah, gurih, hangat. Pasangan wajib kopi sore."
   },
   {

@@ -50,10 +50,10 @@ torte-coffee/
 │   │   ├── favicon.svg
 │   │   ├── logo-torte.svg
 │   │   └── halal-indonesia.svg
-│   └── images/                 # Seluruh 23 aset gambar hasil ekstraksi
+│   └── images/                 # Seluruh 22 aset gambar (hero, gallery, menu, story)
 │       ├── hero/               # Foto hero beranda
 │       ├── gallery/            # Foto counter halal & preview Instagram
-│       ├── menu/               # Foto produk menu (13 item)
+│       ├── menu/               # Foto produk menu editorial seragam (12 item, 960×720)
 │       └── story/              # Galeri editorial Cerita Kami (5 foto)
 │
 ├── src/

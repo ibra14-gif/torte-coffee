@@ -7,8 +7,7 @@
 
 import { CATEGORIES, MENU_ITEMS, PROMOS } from "../data/menu.js";
 import { FAQ_ITEMS } from "../data/faq.js";
-import { PHOTO_CREDITS } from "../data/site.js";
-import { escapeHtml, renderPromoDuoHTML, renderFaqHTML, renderCreditLinksHTML } from "./ui.js";
+import { escapeHtml, renderPromoDuoHTML, renderFaqHTML } from "./ui.js";
 import { renderPhotoCardHTML } from "./render-home.js";
 
 function sortItems(items, sortMode) {
@@ -53,10 +52,8 @@ export function renderMenu(orderStore) {
   if (promoEl) promoEl.innerHTML = renderPromoDuoHTML(PROMOS);
   if (faqEl) faqEl.innerHTML = renderFaqHTML(FAQ_ITEMS.filter((f) => f.scope.includes("menu")));
   if (creditEl) {
-    creditEl.innerHTML = renderCreditLinksHTML(
-      'Foto menu dari Instagram <a href="https://www.instagram.com/torte.coffee/" target="_blank" rel="noopener">@torte.coffee</a>:',
-      PHOTO_CREDITS.menu
-    );
+    creditEl.innerHTML =
+      'Visual menu dibuat khusus menyesuaikan karakter menu Torte Coffee. Foto hero dan suasana kafe bersumber dari Instagram <a href="https://www.instagram.com/torte.coffee/" target="_blank" rel="noopener">@torte.coffee</a>.';
   }
 
   let state = {
