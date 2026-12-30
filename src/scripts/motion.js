@@ -202,12 +202,18 @@ function updateWordScrubs() {
   });
 }
 
-/* ---------- 4. Penyu Berenang di Pita Ombak Scroll-Scrub ---------- */
+/* ---------- 4. Adegan Penyu & Ombak Pantai Scroll-Scrub ---------- */
 function initWaveJourney() {
   waveItems = [];
   document.querySelectorAll("[data-wave-journey]").forEach((root) => {
     const svg = root.querySelector(".wave-journey-svg");
     const activePath = root.querySelector(".wave-active");
+    const glowPath = root.querySelector(".wave-glow");
+    const foamPath = root.querySelector(".wave-foam");
+    const secondaryPath = root.querySelector(".wave-secondary");
+    const cloudA = root.querySelector(".wave-cloud--a");
+    const cloudB = root.querySelector(".wave-cloud--b");
+    const swell = root.querySelector(".wave-swell");
     const swimmer = root.querySelector(".wave-swimmer");
     if (!svg || !activePath || !swimmer || typeof activePath.getTotalLength !== "function") {
       return;
@@ -216,6 +222,12 @@ function initWaveJourney() {
       root,
       svg,
       activePath,
+      glowPath,
+      foamPath,
+      secondaryPath,
+      cloudA,
+      cloudB,
+      swell,
       swimmer,
       totalLen: activePath.getTotalLength()
     });
@@ -226,40 +238,107 @@ function updateWaveJourneys() {
   if (waveItems.length === 0) return;
   const vh = window.innerHeight || 800;
 
-  waveItems.forEach(({ root, svg, activePath, swimmer, totalLen }) => {
+  waveItems.forEach((item) => {
+    const {
+      root,
+      svg,
+      activePath,
+      glowPath,
+      foamPath,
+      secondaryPath,
+      cloudA,
+      cloudB,
+      swell,
+      swimmer,
+      totalLen
+    } = item;
     const view = root.closest(".view");
     if (view && !view.classList.contains("active")) return;
-
-    if (prefersReduced()) {
-      activePath.style.strokeDashoffset = "0";
-      return;
-    }
-
-    const rect = root.getBoundingClientRect();
-    const start = vh * 0.92;
-    const end = vh * 0.24;
-    const progress = clamp((start - rect.top) / (start - end), 0, 1);
-
-    activePath.style.strokeDashoffset = (1 - progress).toFixed(4);
 
     const svgRect = svg.getBoundingClientRect();
     if (svgRect.width === 0 || svgRect.height === 0) return;
 
+    const reduced = prefersReduced();
+    let progress = 0.52;
+
+    if (!reduced) {
+      const rect = root.getBoundingClientRect();
+      const start = vh * 0.94;
+      const end = vh * 0.18;
+      progress = clamp((start - rect.top) / (start - end), 0, 1);
+
+      const offset = (1 - progress).toFixed(4);
+      activePath.style.strokeDashoffset = offset;
+      if (glowPath) glowPath.style.strokeDashoffset = offset;
+      if (foamPath) foamPath.style.strokeDashoffset = offset;
+      if (secondaryPath) {
+        secondaryPath.style.strokeDashoffset = (1 - clamp(progress * 0.94, 0, 1)).toFixed(4);
+      }
+
+      if (cloudA) cloudA.style.transform = `translateX(${((progress - 0.5) * 42).toFixed(1)}px)`;
+      if (cloudB) cloudB.style.transform = `translateX(${((0.5 - progress) * 34).toFixed(1)}px)`;
+      if (swell) swell.style.transform = `translateX(${((progress - 0.5) * -18).toFixed(1)}px)`;
+    }
+
     const len = progress * totalLen;
     const pt = activePath.getPointAtLength(len);
-    const ptNext = activePath.getPointAtLength(Math.min(totalLen, len + 8));
-    const ptPrev = activePath.getPointAtLength(Math.max(0, len - 8));
+    const ptNext = activePath.getPointAtLength(Math.min(totalLen, len + 10));
+    const ptPrev = activePath.getPointAtLength(Math.max(0, len - 10));
 
-    const scaleX = svgRect.width / 1000;
-    const scaleY = svgRect.height / 72;
+    const scaleX = svgRect.width / 1200;
+    const scaleY = svgRect.height / 132;
     const px = pt.x * scaleX;
     const py = pt.y * scaleY;
 
     const dx = (ptNext.x - ptPrev.x) * scaleX;
     const dy = (ptNext.y - ptPrev.y) * scaleY;
-    const angle = clamp((Math.atan2(dy, dx) * 180) / Math.PI, -14, 14);
+    const tangent = (Math.atan2(dy, dx) * 180) / Math.PI;
+    const swimBob = reduced ? 0 : Math.sin(progress * Math.PI * 5) * 4.5;
+    const angle = clamp(tangent + swimBob, -18, 18);
 
     swimmer.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) rotate(${angle.toFixed(1)}deg)`;
+  });
+}
+
+/* ---------- 4b. Paralaks Halus Hero Beranda ---------- */
+function updateHeroParallax() {
+  if (prefersReduced()) return;
+  const home = document.getElementById("view-beranda");
+  if (!home || !home.classList.contains("active")) return;
+
+  const y = window.scrollY || 0;
+  if (y > 820) return;
+
+  const heroImg = home.querySelector(".hero-panel > img");
+  if (heroImg) {
+    const shift = clamp(y * 0.04, 0, 24);
+    heroImg.style.objectPosition = `50% calc(82% - ${shift.toFixed(1)}px)`;
+  }
+}
+
+/* ---------- 4c. Riak Air Halus saat Klik Tombol ---------- */
+function initWaterRipple() {
+  if (prefersReduced()) return;
+  document.addEventListener("pointerdown", (e) => {
+    const target = e.target.closest(".btn, .mode-btn");
+    if (!target || e.button > 0) return;
+
+    const rect = target.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height) * 1.45;
+    const x = e.clientX - rect.left - size / 2;
+    const y = e.clientY - rect.top - size / 2;
+
+    const ripple = document.createElement("span");
+    ripple.className = "water-ripple";
+    ripple.style.width = `${size}px`;
+    ripple.style.height = `${size}px`;
+    ripple.style.left = `${x}px`;
+    ripple.style.top = `${y}px`;
+    target.appendChild(ripple);
+
+    const cleanup = () => ripple.remove();
+    ripple.addEventListener("animationend", cleanup, { once: true });
+    setTimeout(cleanup, 650);
   });
 }
 
@@ -355,6 +434,7 @@ function scheduleScrollUpdate() {
   scrollTicking = true;
   requestAnimationFrame(() => {
     updateHeaderOnScroll();
+    updateHeroParallax();
     updateWordScrubs();
     updateWaveJourneys();
     scrollTicking = false;
@@ -394,7 +474,7 @@ export function refreshViewMotion(viewEl) {
   if (!viewEl) return;
 
   const nodes = Array.from(viewEl.querySelectorAll(REVEAL_SELECTOR));
-  const markers = Array.from(viewEl.querySelectorAll(".marker-hl"));
+  const markers = Array.from(viewEl.querySelectorAll(".marker-hl, .timeline"));
   const reduced = prefersReduced() || !("IntersectionObserver" in window);
 
   if (reduced) {
@@ -449,6 +529,7 @@ export function initMotion() {
   initWaveJourney();
   initMagneticButtons();
   initSpringSway();
+  initWaterRipple();
   initPromoCounters();
 
   window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });

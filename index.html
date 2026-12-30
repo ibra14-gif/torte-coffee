@@ -193,6 +193,21 @@
         <path d="M6 4h12a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="2" />
         <path d="M8.5 9h7M8.5 13h7M8.5 17h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
       </symbol>
+      <linearGradient id="torte-wave-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#0b7f9c" />
+        <stop offset="38%" stop-color="#1fb4d2" />
+        <stop offset="72%" stop-color="#25bdb4" />
+        <stop offset="100%" stop-color="#1fb4d2" />
+      </linearGradient>
+      <linearGradient id="torte-swell-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="rgba(167, 232, 245, 0.36)" />
+        <stop offset="100%" stop-color="rgba(217, 244, 250, 0.04)" />
+      </linearGradient>
+      <radialGradient id="torte-sun-grad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#f2d06b" stop-opacity="0.95" />
+        <stop offset="55%" stop-color="#f2d06b" stop-opacity="0.28" />
+        <stop offset="100%" stop-color="#f2d06b" stop-opacity="0" />
+      </radialGradient>
     </defs>
   </svg>
 
@@ -213,7 +228,6 @@
       </nav>
 
       <div class="header-actions">
-        <span class="header-status"><span class="status-dot" aria-hidden="true"></span>Buka 24 jam · Jogja</span>
         <a class="btn btn--primary header-cta" href="#/cabang">
           Cari Cabang
           <svg aria-hidden="true"><use href="#ico-arrow-up-right" /></svg>
@@ -247,10 +261,6 @@
             </svg>
           </div>
           <div class="hero-copy">
-            <span class="hero-status">
-              <span class="status-dot" aria-hidden="true"></span>
-              Buka 24 jam · Demangan, Taman Siswa &amp; Jakal
-            </span>
             <h1 class="hero-title-rise">
               <span class="mask-word"><span style="--w:0">More</span></span>
               <span class="mask-word"><span class="calm" style="--w:1">calm.</span></span>
@@ -324,11 +334,33 @@
       <div class="wave-journey" data-wave-journey aria-hidden="true">
         <div class="wrap">
           <div class="wave-journey-track">
-            <svg class="wave-journey-svg" viewBox="0 0 1000 72" preserveAspectRatio="none">
-              <path class="wave-base" d="M 10 38 Q 130 12 250 38 T 490 38 T 730 38 T 990 38" fill="none" stroke-width="4" stroke-linecap="round" />
-              <path class="wave-active" d="M 10 38 Q 130 12 250 38 T 490 38 T 730 38 T 990 38" fill="none" stroke-width="5" stroke-linecap="round" pathLength="1" />
+            <svg class="wave-journey-svg" viewBox="0 0 1200 132" preserveAspectRatio="none">
+              <g class="wave-sun">
+                <circle cx="1062" cy="34" r="32" fill="url(#torte-sun-grad)" />
+                <circle cx="1062" cy="34" r="14" fill="#f2d06b" />
+              </g>
+              <g class="wave-cloud wave-cloud--a">
+                <path d="M168 38h78a11 11 0 0 0 0-22 15 15 0 0 0-27-6 17 17 0 0 0-31 7 11 11 0 0 0-20 21Z" fill="#ffffff" fill-opacity="0.9" />
+              </g>
+              <g class="wave-cloud wave-cloud--b">
+                <path d="M692 32h62a9 9 0 0 0 0-18 12 12 0 0 0-22-5 14 14 0 0 0-25 6 9 9 0 0 0-15 17Z" fill="#ffffff" fill-opacity="0.82" />
+              </g>
+              <path class="wave-swell" d="M 0 88 Q 160 54 320 84 T 640 82 T 960 76 T 1200 84 V 132 H 0 Z" fill="url(#torte-swell-grad)" />
+              <path class="wave-sand" d="M 0 118 Q 200 107 400 118 T 800 118 T 1200 114 V 132 H 0 Z" fill="#fdf0d2" fill-opacity="0.72" />
+              <path class="wave-base" d="M 16 80 Q 165 44 314 80 T 612 80 T 910 80 T 1184 80" fill="none" stroke-width="5" stroke-linecap="round" />
+              <path class="wave-secondary" d="M 16 96 Q 175 118 334 94 T 652 96 T 970 94 T 1184 96" fill="none" stroke-width="3.5" stroke-linecap="round" pathLength="1" />
+              <path class="wave-glow" d="M 16 80 Q 165 44 314 80 T 612 80 T 910 80 T 1184 80" fill="none" stroke-width="13" stroke-linecap="round" pathLength="1" />
+              <path class="wave-active" d="M 16 80 Q 165 44 314 80 T 612 80 T 910 80 T 1184 80" fill="none" stroke="url(#torte-wave-grad)" stroke-width="5.5" stroke-linecap="round" pathLength="1" />
+              <path class="wave-foam" d="M 16 80 Q 165 44 314 80 T 612 80 T 910 80 T 1184 80" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" pathLength="1" />
             </svg>
-            <span class="wave-swimmer"><svg><use href="#torte-turtle" /></svg></span>
+            <span class="wave-swimmer">
+              <span class="swimmer-bubbles">
+                <i class="bubble bubble--1"></i>
+                <i class="bubble bubble--2"></i>
+                <i class="bubble bubble--3"></i>
+              </span>
+              <svg class="turtle-sprite"><use href="#torte-turtle" /></svg>
+            </span>
           </div>
         </div>
       </div>
@@ -581,11 +613,33 @@
       <div class="wave-journey" data-wave-journey aria-hidden="true">
         <div class="wrap">
           <div class="wave-journey-track">
-            <svg class="wave-journey-svg" viewBox="0 0 1000 72" preserveAspectRatio="none">
-              <path class="wave-base" d="M 10 38 Q 130 12 250 38 T 490 38 T 730 38 T 990 38" fill="none" stroke-width="4" stroke-linecap="round" />
-              <path class="wave-active" d="M 10 38 Q 130 12 250 38 T 490 38 T 730 38 T 990 38" fill="none" stroke-width="5" stroke-linecap="round" pathLength="1" />
+            <svg class="wave-journey-svg" viewBox="0 0 1200 132" preserveAspectRatio="none">
+              <g class="wave-sun">
+                <circle cx="1062" cy="34" r="32" fill="url(#torte-sun-grad)" />
+                <circle cx="1062" cy="34" r="14" fill="#f2d06b" />
+              </g>
+              <g class="wave-cloud wave-cloud--a">
+                <path d="M168 38h78a11 11 0 0 0 0-22 15 15 0 0 0-27-6 17 17 0 0 0-31 7 11 11 0 0 0-20 21Z" fill="#ffffff" fill-opacity="0.9" />
+              </g>
+              <g class="wave-cloud wave-cloud--b">
+                <path d="M692 32h62a9 9 0 0 0 0-18 12 12 0 0 0-22-5 14 14 0 0 0-25 6 9 9 0 0 0-15 17Z" fill="#ffffff" fill-opacity="0.82" />
+              </g>
+              <path class="wave-swell" d="M 0 88 Q 160 54 320 84 T 640 82 T 960 76 T 1200 84 V 132 H 0 Z" fill="url(#torte-swell-grad)" />
+              <path class="wave-sand" d="M 0 118 Q 200 107 400 118 T 800 118 T 1200 114 V 132 H 0 Z" fill="#fdf0d2" fill-opacity="0.72" />
+              <path class="wave-base" d="M 16 80 Q 165 44 314 80 T 612 80 T 910 80 T 1184 80" fill="none" stroke-width="5" stroke-linecap="round" />
+              <path class="wave-secondary" d="M 16 96 Q 175 118 334 94 T 652 96 T 970 94 T 1184 96" fill="none" stroke-width="3.5" stroke-linecap="round" pathLength="1" />
+              <path class="wave-glow" d="M 16 80 Q 165 44 314 80 T 612 80 T 910 80 T 1184 80" fill="none" stroke-width="13" stroke-linecap="round" pathLength="1" />
+              <path class="wave-active" d="M 16 80 Q 165 44 314 80 T 612 80 T 910 80 T 1184 80" fill="none" stroke="url(#torte-wave-grad)" stroke-width="5.5" stroke-linecap="round" pathLength="1" />
+              <path class="wave-foam" d="M 16 80 Q 165 44 314 80 T 612 80 T 910 80 T 1184 80" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" pathLength="1" />
             </svg>
-            <span class="wave-swimmer"><svg><use href="#torte-turtle" /></svg></span>
+            <span class="wave-swimmer">
+              <span class="swimmer-bubbles">
+                <i class="bubble bubble--1"></i>
+                <i class="bubble bubble--2"></i>
+                <i class="bubble bubble--3"></i>
+              </span>
+              <svg class="turtle-sprite"><use href="#torte-turtle" /></svg>
+            </span>
           </div>
         </div>
       </div>
@@ -635,6 +689,14 @@
 
   <!-- Site Footer -->
   <footer class="site-footer">
+    <div class="footer-wave" aria-hidden="true">
+      <svg class="fw-back" viewBox="0 0 1440 76" preserveAspectRatio="none">
+        <path d="M0 44 Q 180 8 360 44 T 720 44 T 1080 44 T 1440 44 V 76 H 0 Z" fill="rgba(31, 180, 210, 0.24)" />
+      </svg>
+      <svg class="fw-front" viewBox="0 0 1440 76" preserveAspectRatio="none">
+        <path d="M0 54 Q 240 20 480 54 T 960 54 T 1440 50 V 76 H 0 Z" fill="#0b7f9c" />
+      </svg>
+    </div>
     <div class="wrap">
       <div class="foot-grid">
         <div>

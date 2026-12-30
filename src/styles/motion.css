@@ -68,13 +68,8 @@
 }
 
 .hero-sub,
-.hero-actions,
-.hero-status {
+.hero-actions {
   animation: hero-fade-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.hero-status {
-  animation-delay: 0.04s;
 }
 
 .hero-sub {
@@ -179,16 +174,22 @@ body.is-tab-hidden .status-dot {
   transition: opacity 0.14s linear;
 }
 
-/* ---------- 5. Penyu Berenang di Pita Ombak Scroll-Scrub ---------- */
+/* ---------- 5. Adegan Penyu & Ombak Pantai Scroll-Scrub ---------- */
 .wave-journey {
-  padding-block: 10px;
+  padding-block: 10px 6px;
   overflow: hidden;
-  background: var(--bg);
+  background: linear-gradient(
+    180deg,
+    rgba(217, 244, 250, 0.34) 0%,
+    rgba(251, 253, 252, 0.92) 72%,
+    rgba(253, 240, 210, 0.28) 100%
+  );
+  border-block: 1px solid rgba(31, 180, 210, 0.08);
 }
 
 .wave-journey-track {
   position: relative;
-  height: 72px;
+  height: 128px;
   width: 100%;
 }
 
@@ -199,46 +200,215 @@ body.is-tab-hidden .status-dot {
   overflow: visible;
 }
 
+.wave-sun {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sun-breathe 6.5s ease-in-out infinite alternate;
+}
+
+@keyframes sun-breathe {
+  from {
+    opacity: 0.9;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.wave-cloud {
+  will-change: transform;
+}
+
+.wave-swell {
+  will-change: transform;
+}
+
 .wave-base {
   stroke: rgba(31, 180, 210, 0.2);
 }
 
-.wave-active {
-  stroke: var(--turq);
+.wave-secondary {
+  stroke: rgba(37, 189, 180, 0.44);
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
+}
+
+.wave-glow {
+  stroke: rgba(123, 224, 242, 0.34);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.wave-active {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.wave-foam {
+  stroke-dasharray: 0.018 0.032;
+  stroke-dashoffset: 1;
+  opacity: 0.85;
 }
 
 .wave-swimmer {
   position: absolute;
   top: 0;
   left: 0;
-  width: 44px;
-  height: 44px;
-  margin-left: -22px;
-  margin-top: -22px;
+  width: 56px;
+  height: 56px;
+  margin-left: -28px;
+  margin-top: -28px;
   color: var(--turq-ink);
-  filter: drop-shadow(0 6px 12px rgba(11, 127, 156, 0.22));
-  transform: translate(10px, 38px) rotate(0deg);
+  filter: drop-shadow(0 8px 14px rgba(11, 127, 156, 0.26));
+  transform: translate3d(16px, 80px, 0) rotate(0deg);
   pointer-events: none;
   will-change: transform;
 }
 
-.wave-swimmer svg {
+.wave-swimmer .turtle-sprite {
   width: 100%;
   height: 100%;
   display: block;
+  transform: rotate(58deg);
+}
+
+.swimmer-bubbles {
+  position: absolute;
+  left: -18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 30px;
+  pointer-events: none;
+}
+
+.bubble {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid rgba(31, 180, 210, 0.5);
+  animation: bubble-float 2.4s ease-in-out infinite;
+}
+
+.bubble--1 {
+  width: 8px;
+  height: 8px;
+  right: 2px;
+  top: 12px;
+  animation-delay: 0s;
+}
+
+.bubble--2 {
+  width: 6px;
+  height: 6px;
+  right: 11px;
+  top: 4px;
+  animation-delay: 0.6s;
+}
+
+.bubble--3 {
+  width: 5px;
+  height: 5px;
+  right: 14px;
+  top: 20px;
+  animation-delay: 1.2s;
+}
+
+@keyframes bubble-float {
+  0% {
+    opacity: 0;
+    transform: translate(0, 3px) scale(0.7);
+  }
+  45% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-10px, -11px) scale(1.1);
+  }
 }
 
 @media (max-width: 640px) {
   .wave-journey-track {
-    height: 56px;
+    height: 92px;
   }
   .wave-swimmer {
-    width: 34px;
-    height: 34px;
-    margin-left: -17px;
-    margin-top: -17px;
+    width: 40px;
+    height: 40px;
+    margin-left: -20px;
+    margin-top: -20px;
+  }
+  .swimmer-bubbles {
+    left: -14px;
+  }
+}
+
+/* ---------- 5b. Mahkota Ombak Footer ---------- */
+.footer-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -54px;
+  height: 56px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.footer-wave svg {
+  position: absolute;
+  left: -4%;
+  bottom: 0;
+  width: 108%;
+  height: 100%;
+}
+
+.fw-back {
+  animation: footer-tide 14s ease-in-out infinite alternate;
+}
+
+.fw-front {
+  animation: footer-tide 10s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes footer-tide {
+  from {
+    transform: translateX(-1.4%) translateY(2px);
+  }
+  to {
+    transform: translateX(1.4%) translateY(-1px);
+  }
+}
+
+body.is-tab-hidden .wave-sun,
+body.is-tab-hidden .bubble,
+body.is-tab-hidden .fw-back,
+body.is-tab-hidden .fw-front {
+  animation-play-state: paused;
+}
+
+/* ---------- 5c. Riak Air Halus saat Klik Tombol ---------- */
+.water-ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(167, 232, 245, 0.28) 55%,
+    transparent 74%
+  );
+  transform: scale(0);
+  animation: water-ripple-out 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  z-index: 0;
+}
+
+@keyframes water-ripple-out {
+  to {
+    transform: scale(1);
+    opacity: 0;
   }
 }
 
@@ -421,7 +591,6 @@ body.is-tab-hidden .status-dot {
 
   .hero-sub,
   .hero-actions,
-  .hero-status,
   .hero-panel > img,
   .hero-turtle,
   .hero-waves .wave-back,
@@ -444,12 +613,31 @@ body.is-tab-hidden .status-dot {
     transition: none;
   }
 
-  .wave-active {
+  .wave-active,
+  .wave-glow,
+  .wave-secondary {
     stroke-dashoffset: 0;
   }
 
-  .wave-swimmer {
+  .wave-foam {
+    stroke-dashoffset: 0;
+  }
+
+  .wave-sun,
+  .bubble,
+  .fw-back,
+  .fw-front {
+    animation: none;
+  }
+
+  .swimmer-bubbles,
+  .water-ripple {
     display: none;
+  }
+
+  .timeline::after {
+    transform: scaleX(1);
+    transition: none;
   }
 
   .marker-hl {
