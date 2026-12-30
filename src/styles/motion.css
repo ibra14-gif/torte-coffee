@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Calm Turtle-Paced Motion
+   Subtle, organic motion respecting prefers-reduced-motion.
+   ========================================================================== */
+
+.rv {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s var(--ease-turtle), transform 0.65s var(--ease-turtle);
+}
+
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero subtle ambient motion */
+.hero-panel > img {
+  animation: hero-settle 6s var(--ease-turtle) both;
+}
+
+@keyframes hero-settle {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero-turtle {
+  animation: turtle-drift 10s ease-in-out infinite alternate;
+}
+
+@keyframes turtle-drift {
+  from {
+    transform: translate(0, 0) rotate(-3deg);
+  }
+  to {
+    transform: translate(-18px, 10px) rotate(4deg);
+  }
+}
+
+.hero-waves .wave-back {
+  animation: wave-glide 16s ease-in-out infinite alternate;
+}
+
+.hero-waves .wave-front {
+  animation: wave-glide 11s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes wave-glide {
+  from {
+    transform: translateX(-1.5%) translateY(2px);
+  }
+  to {
+    transform: translateX(1.5%) translateY(-2px);
+  }
+}
+
+/* Open status dot subtle pulse */
+.status-dot {
+  animation: status-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px rgba(31, 157, 115, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(31, 157, 115, 0.08);
+  }
+}
+
+/* Reduced motion: instant calm visibility while keeping state transitions legible */
+@media (prefers-reduced-motion: reduce) {
+  .rv {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-panel > img,
+  .hero-turtle,
+  .hero-waves .wave-back,
+  .hero-waves .wave-front,
+  .status-dot {
+    animation: none;
+  }
+
+  .product-card,
+  .product-media img,
+  .ig-gallery img,
+  .story-gallery img,
+  .branch-card,
+  .btn {
+    transition: none;
+  }
+}

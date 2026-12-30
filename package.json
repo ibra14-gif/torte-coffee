@@ -1,0 +1,15 @@
+{
+  "name": "torte-coffee",
+  "version": "2.0.0",
+  "description": "Website konsep modular Torte Coffee — teman singgah 24 jam di Yogyakarta (More Calm and Focus).",
+  "type": "module",
+  "private": true,
+  "author": "Ibrahim <ibrahim14102914@gmail.com>",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "verify": "node scripts/verify-assets.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

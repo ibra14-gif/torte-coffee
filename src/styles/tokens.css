@@ -1,0 +1,69 @@
+/* ==========================================================================
+   Design Tokens — Torte Coffee ("More Calm and Focus")
+   Coastal-editorial Yogyakarta palette: calm alabaster, warm sand,
+   deep ocean teal, and restrained amber / coral / berry accents.
+   ========================================================================== */
+
+:root {
+  /* Color palette */
+  --bg: #f8fafa;
+  --surface: #ffffff;
+  --surface-warm: #faf6f0;
+  --surface-mist: #edf7f8;
+
+  --deep: #0b3f46;
+  --deep-hover: #082f35;
+  --teal-ink: #0b6e82;
+  --turq: #16a3bd;
+  --turq-soft: #d9f2f7;
+
+  --amber: #e5a93b;
+  --amber-ink: #6f4a07;
+  --amber-soft: #fdf3dc;
+  --coral: #d95d39;
+  --coral-ink: #a63d1e;
+  --coral-soft: #fcebe5;
+  --berry: #be2e68;
+  --berry-soft: #fae8f0;
+  --open-dot: #1f9d73;
+
+  --ink: #0f2e33;
+  --muted: #435e62;
+  --line: rgba(11, 63, 70, 0.12);
+  --line-strong: rgba(11, 63, 70, 0.22);
+
+  /* Typography */
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-body: "Figtree", system-ui, -apple-system, sans-serif;
+
+  /* Spacing scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* Border radius */
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 24px;
+  --r-xl: 30px;
+  --r-pill: 999px;
+
+  /* Layered offset shadows */
+  --shadow-sm: 0 4px 14px rgba(11, 63, 70, 0.06);
+  --shadow-md: 0 12px 30px rgba(11, 63, 70, 0.09);
+  --shadow-lg: 0 22px 52px rgba(11, 63, 70, 0.14);
+
+  /* Layout metrics */
+  --container-max: 1240px;
+  --header-h: 74px;
+  --ease-turtle: cubic-bezier(0.22, 0.61, 0.21, 1);
+}

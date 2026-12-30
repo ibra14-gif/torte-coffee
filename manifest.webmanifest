@@ -1,0 +1,18 @@
+{
+  "name": "Torte Coffee — More Calm and Focus",
+  "short_name": "Torte Coffee",
+  "description": "Teman singgah 24 jam di Yogyakarta untuk nugas, WFC, dan santai. Certified Halal.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F8FAFA",
+  "theme_color": "#0B3F46",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "./assets/brand/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
