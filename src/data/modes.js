@@ -16,7 +16,7 @@ export const MODES = {
     drinkAlt: "Dua gelas es kopi Torte Latte di meja kayu",
     spot: "Indoor, dekat colokan",
     mantra: "Satu tugas, satu teguk, satu langkah.",
-    accent: "#16A3BD",
+    accent: "#1fb4d2",
     icon: "target"
   },
   santai: {
@@ -31,7 +31,7 @@ export const MODES = {
     drinkAlt: "Segelas es matcha hijau Rich Matcha Float",
     spot: "Area outdoor yang terang",
     mantra: "Bernapas dulu, dunia bisa menunggu sebentar.",
-    accent: "#BE2E68",
+    accent: "#e94a8a",
     icon: "waves"
   },
   lembur: {
@@ -46,7 +46,7 @@ export const MODES = {
     drinkAlt: "Segelas es kopi Creamy Butterscotch Torte",
     spot: "Cabang 24 jam terdekat",
     mantra: "Malam panjang, langkahmu tetap ditemani.",
-    accent: "#D95D39",
+    accent: "#f26b21",
     icon: "moon"
   }
 };

@@ -4,8 +4,8 @@
   "description": "Teman singgah 24 jam di Yogyakarta untuk nugas, WFC, dan santai. Certified Halal.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#F8FAFA",
-  "theme_color": "#0B3F46",
+  "background_color": "#fbfdfc",
+  "theme_color": "#1fb4d2",
   "lang": "id",
   "icons": [
     {

@@ -1,36 +1,51 @@
 /* ==========================================================================
    Design Tokens — Torte Coffee ("More Calm and Focus")
-   Coastal-editorial Yogyakarta palette: calm alabaster, warm sand,
-   deep ocean teal, and restrained amber / coral / berry accents.
+   Palet otentik Torte Coffee (@torte.coffee): turquoise cerah #1FB4D2,
+   mint-aqua #25BDB4, kuning hangat #F2D06B, oranye #F26B21, dan pink #E94A8A.
    ========================================================================== */
 
 :root {
-  /* Color palette */
-  --bg: #f8fafa;
+  /* Core brand palette */
+  --turq: #1fb4d2;
+  --turq-mint: #25bdb4;
+  --turq-ink: #0b7f9c;
+  --deep: #0f4c4f;
+  --deep-hover: #0a383a;
+  --teal: #1e7a76;
+  --teal-ink: #0b7f9c;
+
+  /* Light & warm coastal surfaces */
+  --bg: #fbfdfc;
   --surface: #ffffff;
-  --surface-warm: #faf6f0;
-  --surface-mist: #edf7f8;
+  --surface-warm: #fdf7ec;
+  --surface-mist: #eefafc;
+  --sky: #d9f4fa;
+  --turq-soft: #d9f4fa;
+  --cream: #f4e7d7;
+  --sand: #fdf0d2;
 
-  --deep: #0b3f46;
-  --deep-hover: #082f35;
-  --teal-ink: #0b6e82;
-  --turq: #16a3bd;
-  --turq-soft: #d9f2f7;
+  /* Torte vibrant accents */
+  --yellow: #f2d06b;
+  --amber: #f2d06b;
+  --amber-ink: #6b4406;
+  --amber-soft: #fdf0d2;
+  --peach: #f6c3b2;
+  --orange: #f26b21;
+  --orange-ink: #c24b0a;
+  --coral: #f26b21;
+  --coral-ink: #c24b0a;
+  --coral-soft: #fdece3;
+  --pink: #e94a8a;
+  --pink-ink: #c2185b;
+  --berry: #e94a8a;
+  --berry-soft: #fdebf3;
+  --open-dot: #1ab386;
 
-  --amber: #e5a93b;
-  --amber-ink: #6f4a07;
-  --amber-soft: #fdf3dc;
-  --coral: #d95d39;
-  --coral-ink: #a63d1e;
-  --coral-soft: #fcebe5;
-  --berry: #be2e68;
-  --berry-soft: #fae8f0;
-  --open-dot: #1f9d73;
-
-  --ink: #0f2e33;
-  --muted: #435e62;
-  --line: rgba(11, 63, 70, 0.12);
-  --line-strong: rgba(11, 63, 70, 0.22);
+  /* Text & borders */
+  --ink: #123f42;
+  --muted: #466663;
+  --line: rgba(15, 76, 79, 0.14);
+  --line-strong: rgba(15, 76, 79, 0.24);
 
   /* Typography */
   --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
@@ -58,9 +73,9 @@
   --r-pill: 999px;
 
   /* Layered offset shadows */
-  --shadow-sm: 0 4px 14px rgba(11, 63, 70, 0.06);
-  --shadow-md: 0 12px 30px rgba(11, 63, 70, 0.09);
-  --shadow-lg: 0 22px 52px rgba(11, 63, 70, 0.14);
+  --shadow-sm: 0 4px 14px rgba(15, 76, 79, 0.08);
+  --shadow-md: 0 12px 30px rgba(15, 76, 79, 0.12);
+  --shadow-lg: 0 22px 52px rgba(15, 76, 79, 0.16);
 
   /* Layout metrics */
   --container-max: 1240px;

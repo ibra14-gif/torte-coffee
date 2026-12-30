@@ -37,33 +37,33 @@
 }
 
 .btn--primary {
-  background: var(--deep);
+  background: linear-gradient(120deg, var(--turq-ink), var(--turq) 60%, var(--turq-mint));
   color: #fff;
-  box-shadow: 0 10px 24px rgba(11, 63, 70, 0.22);
+  box-shadow: 0 12px 26px rgba(31, 180, 210, 0.28);
 }
 
 .btn--primary:hover {
-  background: var(--deep-hover);
+  background: linear-gradient(120deg, #096f89, #19a3bf 60%, #1ea9a1);
 }
 
 .btn--teal {
-  background: var(--teal-ink);
+  background: linear-gradient(120deg, var(--turq-ink), var(--turq) 60%, var(--turq-mint));
   color: #fff;
-  box-shadow: 0 10px 22px rgba(11, 110, 130, 0.24);
+  box-shadow: 0 12px 26px rgba(31, 180, 210, 0.28);
 }
 
 .btn--teal:hover {
-  background: #095a6b;
+  background: linear-gradient(120deg, #096f89, #19a3bf 60%, #1ea9a1);
 }
 
 .btn--amber {
-  background: var(--amber);
-  color: #2b1d03;
-  box-shadow: 0 10px 22px rgba(229, 169, 59, 0.28);
+  background: linear-gradient(135deg, var(--yellow), var(--orange));
+  color: #3d1e07;
+  box-shadow: 0 12px 26px rgba(242, 107, 33, 0.28);
 }
 
 .btn--amber:hover {
-  background: #d89b2d;
+  background: linear-gradient(135deg, #ecc557, #e45c14);
 }
 
 .btn--light {
@@ -155,7 +155,7 @@
 }
 
 .badge--signature {
-  background: var(--coral);
+  background: var(--orange);
   color: #fff;
 }
 
@@ -251,34 +251,38 @@
 }
 
 .promo-card--teal {
-  background: var(--deep);
-  color: #f4fafb;
-  border-color: rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(420px 260px at 105% -10%, rgba(242, 208, 107, 0.72), transparent 62%),
+    linear-gradient(125deg, #7be0f2, var(--turq) 58%, var(--turq-mint));
+  color: #073a40;
+  border-color: rgba(31, 180, 210, 0.35);
 }
 
 .promo-card--teal h3 {
-  color: #fff;
+  color: #073a40;
   font-size: clamp(1.5rem, 2.6vw, 2rem);
 }
 
 .promo-card--teal .promo-desc {
-  color: #c8e2e6;
+  color: #0c4b52;
 }
 
 .promo-card--berry {
-  background: var(--surface);
-  color: var(--ink);
-  border-color: rgba(190, 46, 104, 0.24);
-  box-shadow: var(--shadow-sm);
+  background:
+    radial-gradient(380px 240px at -8% 115%, rgba(242, 208, 107, 0.42), transparent 62%),
+    linear-gradient(125deg, var(--pink-ink), var(--pink) 58%, var(--orange));
+  color: #fff;
+  border-color: rgba(233, 74, 138, 0.32);
+  box-shadow: 0 14px 30px rgba(233, 74, 138, 0.22);
 }
 
 .promo-card--berry h3 {
-  color: var(--berry);
+  color: #fff;
   font-size: clamp(1.5rem, 2.6vw, 2rem);
 }
 
 .promo-card--berry .promo-desc {
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.94);
 }
 
 .promo-wm {
@@ -287,8 +291,16 @@
   bottom: -40px;
   width: 170px;
   height: 170px;
-  opacity: 0.09;
+  opacity: 0.14;
   pointer-events: none;
+}
+
+.promo-card--teal .promo-wm {
+  color: var(--deep);
+}
+
+.promo-card--berry .promo-wm {
+  color: #fff;
 }
 
 .promo-price {
@@ -305,11 +317,11 @@
 }
 
 .promo-card--teal .promo-price {
-  color: #8ee0ee;
+  color: #073a40;
 }
 
 .promo-card--berry .promo-price {
-  color: var(--deep);
+  color: #fff;
 }
 
 .promo-price small {
@@ -318,7 +330,7 @@
   font-weight: 600;
   letter-spacing: 0;
   color: inherit;
-  opacity: 0.88;
+  opacity: 0.92;
 }
 
 .promo-chips {
@@ -338,7 +350,7 @@
   font-size: 0.86rem;
   font-weight: 600;
   text-decoration: none;
-  border: 1px solid transparent;
+  border: 1.5px solid transparent;
   transition: transform 0.16s ease, background-color 0.16s ease;
 }
 
@@ -347,23 +359,23 @@
 }
 
 .promo-card--teal .promo-chip {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.2);
-  color: #fff;
+  background: rgba(255, 255, 255, 0.56);
+  border-color: rgba(255, 255, 255, 0.82);
+  color: #073a40;
 }
 
 .promo-card--teal .promo-chip:hover {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.82);
 }
 
 .promo-card--berry .promo-chip {
-  background: var(--berry-soft);
-  border-color: rgba(190, 46, 104, 0.16);
-  color: #7d1943;
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #fff;
 }
 
 .promo-card--berry .promo-chip:hover {
-  background: #f5d5e3;
+  background: rgba(255, 255, 255, 0.34);
 }
 
 /* ---------- Halal Certificate Box ---------- */
@@ -371,8 +383,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-4);
-  background: var(--surface);
-  border: 1.5px solid rgba(11, 110, 130, 0.2);
+  background: linear-gradient(120deg, var(--sky), #e4f7f1 58%, var(--sand));
+  border: 1.5px solid rgba(31, 180, 210, 0.35);
   border-radius: var(--r-lg);
   padding: var(--space-4) var(--space-5);
   box-shadow: var(--shadow-sm);
@@ -382,7 +394,7 @@
 .cert-box .halal-logo {
   width: 44px;
   height: 78px;
-  color: var(--deep);
+  color: var(--turq-ink);
   flex: none;
 }
 
@@ -457,7 +469,7 @@
 
 .faq-list details[open] .faq-plus {
   transform: translateY(-50%) rotate(45deg);
-  background: var(--deep);
+  background: var(--turq-ink);
   color: #fff;
 }
 
@@ -513,9 +525,11 @@
   border-radius: var(--r-xl);
   padding: clamp(40px, 6vw, 72px) clamp(24px, 5vw, 64px);
   text-align: center;
-  background: var(--deep);
-  color: #f4fafb;
-  box-shadow: var(--shadow-lg);
+  background:
+    radial-gradient(640px 420px at 92% -14%, rgba(242, 208, 107, 0.85), transparent 60%),
+    linear-gradient(155deg, #86def0 0%, #aeece0 50%, #f9e39d 100%);
+  color: var(--deep);
+  box-shadow: 0 20px 46px rgba(31, 180, 210, 0.22);
 }
 
 .closing-panel .c-turtle {
@@ -524,12 +538,13 @@
   top: -44px;
   width: 260px;
   height: 260px;
-  color: rgba(142, 224, 238, 0.14);
+  color: var(--deep);
+  opacity: 0.14;
   pointer-events: none;
 }
 
 .closing-panel h2 {
-  color: #fff;
+  color: var(--deep);
   font-size: clamp(2rem, 4.8vw, 3.4rem);
   max-width: 16ch;
   margin-inline: auto;
@@ -538,7 +553,7 @@
 }
 
 .closing-panel p {
-  color: #c8e2e6;
+  color: #214a4a;
   max-width: 52ch;
   margin: var(--space-4) auto var(--space-8);
   position: relative;
@@ -596,12 +611,12 @@ body.has-order-bar .toast {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  background: var(--deep);
+  background: linear-gradient(120deg, var(--turq-ink), var(--turq));
   color: #fff;
   padding: 10px 10px 10px 20px;
   border-radius: var(--r-pill);
-  box-shadow: var(--shadow-lg);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 40px rgba(11, 127, 156, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 .order-bar[hidden] {
@@ -620,7 +635,7 @@ body.has-order-bar .toast {
 
 .order-bar-info span {
   font-size: 0.85rem;
-  color: #a9dde6;
+  color: rgba(255, 255, 255, 0.92);
   font-variant-numeric: tabular-nums;
 }
 

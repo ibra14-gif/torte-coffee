@@ -11,7 +11,7 @@
 html {
   scroll-behavior: smooth;
   color-scheme: light;
-  scrollbar-color: rgba(11, 110, 130, 0.38) var(--bg);
+  scrollbar-color: rgba(31, 180, 210, 0.5) var(--bg);
   scrollbar-width: thin;
 }
 
@@ -38,7 +38,7 @@ body.has-order-bar {
 }
 
 ::selection {
-  background: var(--turq-soft);
+  background: var(--sky);
   color: var(--deep);
 }
 
@@ -66,7 +66,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 3px solid var(--coral);
+  outline: 3px solid var(--orange);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -85,12 +85,12 @@ h4 {
 
 h2 {
   font-size: clamp(1.9rem, 3.8vw, 2.9rem);
-  color: var(--deep);
+  color: var(--turq-ink);
 }
 
 h3 {
   font-size: 1.25rem;
-  color: var(--deep);
+  color: var(--ink);
 }
 
 p {
@@ -133,7 +133,7 @@ p {
   top: -100px;
   left: var(--space-4);
   z-index: 200;
-  background: var(--deep);
+  background: var(--turq-ink);
   color: #fff;
   padding: var(--space-3) var(--space-5);
   border-radius: var(--r-pill);
