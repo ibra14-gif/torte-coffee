@@ -113,8 +113,8 @@
 }
 
 .hero-copy h1 .focus {
-  text-decoration: underline wavy var(--amber) 0.055em;
-  text-underline-offset: 0.14em;
+  position: relative;
+  display: inline-block;
 }
 
 .hero-sub {
@@ -233,6 +233,7 @@
   height: 200px;
   opacity: 0.1;
   pointer-events: none;
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
 }
 
 .concept--fokus {
@@ -546,11 +547,11 @@
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
   overflow: hidden;
-  transition: transform 0.28s var(--ease-turtle), box-shadow 0.28s ease;
+  transition: border-color 0.28s ease, box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .product-card:hover {
-  transform: translateY(-4px);
+  border-color: rgba(31, 180, 210, 0.45);
   box-shadow: var(--shadow-md);
 }
 
@@ -1154,11 +1155,11 @@
   flex-direction: column;
   gap: var(--space-3);
   box-shadow: var(--shadow-sm);
-  transition: transform 0.25s var(--ease-turtle), box-shadow 0.25s ease;
+  transition: border-color 0.28s ease, box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .branch-card:hover {
-  transform: translateY(-3px);
+  border-color: rgba(31, 180, 210, 0.5);
   box-shadow: var(--shadow-md);
 }
 

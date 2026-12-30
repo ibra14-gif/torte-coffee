@@ -66,8 +66,13 @@ export function initRhythm() {
       </div>
     `;
 
-    if (fromUser && noteEl) {
-      noteEl.textContent = `Ritme terpilih: ${mode.title}. Penyu Torte menyesuaikan langkahnya.`;
+    if (fromUser) {
+      resultEl.classList.remove("is-switching");
+      void resultEl.offsetWidth;
+      resultEl.classList.add("is-switching");
+      if (noteEl) {
+        noteEl.textContent = `Ritme terpilih: ${mode.title}. Penyu Torte menyesuaikan langkahnya.`;
+      }
     }
   }
 

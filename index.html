@@ -197,7 +197,7 @@
   </svg>
 
   <!-- Site Header -->
-  <header class="site-header">
+  <header class="site-header" id="siteHeader">
     <div class="wrap header-in">
       <a class="brand" href="#/" aria-label="Torte Coffee, ke beranda">
         <span class="brand-mark"><svg aria-hidden="true"><use href="#torte-turtle" /></svg></span>
@@ -205,6 +205,7 @@
       </a>
 
       <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+        <span class="nav-glide-pill" id="navGlidePill" aria-hidden="true"></span>
         <a href="#/" data-nav="beranda">Beranda</a>
         <a href="#/menu" data-nav="menu">Menu</a>
         <a href="#/cerita" data-nav="cerita">Cerita Kami</a>
@@ -222,6 +223,7 @@
         </button>
       </div>
     </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   </header>
 
   <main id="main-content" tabindex="-1">
@@ -249,14 +251,23 @@
               <span class="status-dot" aria-hidden="true"></span>
               Buka 24 jam · Demangan, Taman Siswa &amp; Jakal
             </span>
-            <h1>More <span class="calm">calm.</span> More <span class="focus">focus.</span></h1>
+            <h1 class="hero-title-rise">
+              <span class="mask-word"><span style="--w:0">More</span></span>
+              <span class="mask-word"><span class="calm" style="--w:1">calm.</span></span>
+              <span class="mask-word"><span style="--w:2">More</span></span>
+              <span class="mask-word"><span class="focus-wrap" style="--w:3"><span class="focus">focus.</span><svg class="squiggle-line" viewBox="0 0 180 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11 Q 22 3 41 11 T 79 11 T 117 11 T 155 11 T 177 10" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" pathLength="1" /></svg></span></span>
+            </h1>
             <p class="hero-sub">Teman singgah 24 jam di Yogyakarta untuk nugas, WFC, dan santai. Kopi mulai 15K, Wi-Fi gratis, stop kontak tiap meja.</p>
             <div class="hero-actions">
-              <a class="btn btn--amber" href="#/menu">
-                Lihat Menu
-                <svg aria-hidden="true"><use href="#ico-arrow-up-right" /></svg>
+              <a class="btn btn--amber" href="#/menu" data-magnetic>
+                <span class="btn-inner">
+                  Lihat Menu
+                  <svg aria-hidden="true"><use href="#ico-arrow-up-right" /></svg>
+                </span>
               </a>
-              <a class="btn btn--ghost-light" href="#/cabang">Cari Cabang Terdekat</a>
+              <a class="btn btn--ghost-light" href="#/cabang" data-magnetic>
+                <span class="btn-inner">Cari Cabang Terdekat</span>
+              </a>
             </div>
           </div>
         </div>
@@ -269,7 +280,7 @@
             <h2>Segelas tenang untuk harimu yang padat.</h2>
           </div>
           <div class="intro-right">
-            <p class="lede">Seperti penyu yang berenang pelan tapi pasti, Torte menemani harimu tanpa buru-buru. Dari fokus kerja sampai ngobrol santai bareng teman, kopinya mulai 15 ribu.</p>
+            <p class="lede" data-scrub-words>Seperti penyu yang berenang pelan tapi pasti, Torte menemani harimu tanpa buru-buru. Dari fokus kerja sampai ngobrol santai bareng teman, kopinya mulai 15 ribu.</p>
             <div class="fact-row">
               <span class="fact"><svg aria-hidden="true"><use href="#ico-clock" /></svg>Buka 24 jam</span>
               <span class="fact"><svg aria-hidden="true"><use href="#ico-wifi" /></svg>Wi-Fi gratis</span>
@@ -309,6 +320,18 @@
           </div>
         </div>
       </section>
+
+      <div class="wave-journey" data-wave-journey aria-hidden="true">
+        <div class="wrap">
+          <div class="wave-journey-track">
+            <svg class="wave-journey-svg" viewBox="0 0 1000 72" preserveAspectRatio="none">
+              <path class="wave-base" d="M 10 38 Q 130 12 250 38 T 490 38 T 730 38 T 990 38" fill="none" stroke-width="4" stroke-linecap="round" />
+              <path class="wave-active" d="M 10 38 Q 130 12 250 38 T 490 38 T 730 38 T 990 38" fill="none" stroke-width="5" stroke-linecap="round" pathLength="1" />
+            </svg>
+            <span class="wave-swimmer"><svg><use href="#torte-turtle" /></svg></span>
+          </div>
+        </div>
+      </div>
 
       <section class="section">
         <div class="wrap">
@@ -365,7 +388,7 @@
             <h2>Sertifikasi halal</h2>
             <p class="lede">Pesan apa pun dengan tenang. Torte Coffee sudah Certified Halal, jadi teman singgahmu aman dinikmati siapa saja, kapan saja.</p>
             <div class="cert-actions">
-              <div class="cert-box">
+              <div class="cert-box" data-spring-sway=".halal-logo">
                 <svg class="halal-logo" role="img" aria-label="Logo Halal Indonesia"><use href="#halal-indonesia" /></svg>
                 <span>
                   <small>Nomor sertifikat</small>
@@ -548,12 +571,24 @@
             <h2>Tidak buru-buru, tidak berhenti.</h2>
           </div>
           <div class="story-philosophy-copy">
-            <p class="lede">Skripsi, deadline, dan mimpi besar selesai bukan karena buru-buru, tapi karena konsisten jalan terus. Itu sebabnya Torte buka 24 jam di tiga titik Yogyakarta: menemani ritmemu, bukan memaksakan ritme kami.</p>
+            <p class="lede" data-scrub-words>Skripsi, deadline, dan mimpi besar selesai bukan karena buru-buru, tapi karena konsisten jalan terus. Itu sebabnya Torte buka 24 jam di tiga titik Yogyakarta: menemani ritmemu, bukan memaksakan ritme kami.</p>
             <p class="lede">Kami sediakan tempatnya, kopinya, dan colokannya. Kamu bawa tekadnya.</p>
-            <blockquote class="story-pullquote">More <span>calm</span> and focus, wandering with Torte today.</blockquote>
+            <blockquote class="story-pullquote">More <span class="marker-hl">calm</span> and focus, wandering with Torte today.</blockquote>
           </div>
         </div>
       </section>
+
+      <div class="wave-journey" data-wave-journey aria-hidden="true">
+        <div class="wrap">
+          <div class="wave-journey-track">
+            <svg class="wave-journey-svg" viewBox="0 0 1000 72" preserveAspectRatio="none">
+              <path class="wave-base" d="M 10 38 Q 130 12 250 38 T 490 38 T 730 38 T 990 38" fill="none" stroke-width="4" stroke-linecap="round" />
+              <path class="wave-active" d="M 10 38 Q 130 12 250 38 T 490 38 T 730 38 T 990 38" fill="none" stroke-width="5" stroke-linecap="round" pathLength="1" />
+            </svg>
+            <span class="wave-swimmer"><svg><use href="#torte-turtle" /></svg></span>
+          </div>
+        </div>
+      </div>
 
       <section class="section">
         <div class="wrap">

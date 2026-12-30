@@ -3,7 +3,7 @@
  * Memperbaiki bug router lama yang meneruskan objek Event ke fungsi route().
  */
 
-import { refreshViewMotion } from "./motion.js";
+import { refreshViewMotion, showSiteHeader, updateNavPill } from "./motion.js";
 
 const ROUTES = {
   "": "beranda",
@@ -55,8 +55,12 @@ export function initRouter({ onRouteChange, onNavigate } = {}) {
     if (typeof onRouteChange === "function") onRouteChange(page, params);
 
     window.scrollTo({ top: 0, behavior: "instant" });
+    showSiteHeader();
     if (activeView) {
-      requestAnimationFrame(() => refreshViewMotion(activeView));
+      requestAnimationFrame(() => {
+        refreshViewMotion(activeView);
+        updateNavPill();
+      });
     }
   }
 

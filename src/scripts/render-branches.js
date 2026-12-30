@@ -28,7 +28,7 @@ export function renderBranches() {
     grid.innerHTML = matched
       .map(
         (branch) => `
-          <article class="branch-card branch-card--${escapeHtml(branch.accent)}">
+          <article class="branch-card branch-card--${escapeHtml(branch.accent)}" data-spring-sway=".branch-mark">
             <div class="branch-top">
               <span class="branch-mark" aria-hidden="true">
                 <svg><use href="#torte-turtle" /></svg>

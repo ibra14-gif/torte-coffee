@@ -1,27 +1,109 @@
 /* ==========================================================================
-   Calm Turtle-Paced Motion
-   Subtle, organic motion respecting prefers-reduced-motion.
+   Torte Coffee Motion System ("Pelan-pelan, tetap sampai")
+   Diadaptasi dari referensi https://assets-ibra.vercel.app:
+   - Penyu & Pita Ombak Scroll-Scrub (getPointAtLength + tangen)
+   - Hero Mask Rise + SVG Squiggle Underline
+   - Paragraf Kata Scrub
+   - Nav Sembunyi-Muncul + Scroll Progress + Tab Pill Glide
+   - Hover Tombol Bertahap + Magnetic Button + Ayunan Badge Spring
+   - Marker Highlight Sweep + Hover Kartu Coastal (tanpa geser hitbox)
    ========================================================================== */
 
-.rv {
+/* ---------- 1. Hero Mask Rise + Squiggle Underline ---------- */
+.hero-title-rise .mask-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+  margin-right: 0.14em;
+}
+
+.hero-title-rise .mask-word > span {
+  display: inline-block;
+  transform: translateY(112%);
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.65s var(--ease-turtle), transform 0.65s var(--ease-turtle);
+  animation: mask-rise 0.76s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(var(--w, 0) * 85ms + 80ms);
 }
 
-.rv.in {
-  opacity: 1;
-  transform: none;
+@keyframes mask-rise {
+  from {
+    transform: translateY(112%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
-/* Hero subtle ambient motion */
+.focus-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.squiggle-line {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: -0.06em;
+  width: 104%;
+  height: 0.26em;
+  color: var(--yellow);
+  pointer-events: none;
+  overflow: visible;
+}
+
+.squiggle-line path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-squiggle 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.52s forwards;
+}
+
+@keyframes draw-squiggle {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.hero-sub,
+.hero-actions,
+.hero-status {
+  animation: hero-fade-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-status {
+  animation-delay: 0.04s;
+}
+
+.hero-sub {
+  animation-delay: 0.34s;
+}
+
+.hero-actions {
+  animation-delay: 0.44s;
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- 2. Hero Ambient Ocean Motion ---------- */
 .hero-panel > img {
   animation: hero-settle 6s var(--ease-turtle) both;
 }
 
 @keyframes hero-settle {
   from {
-    transform: scale(1.04);
+    transform: scale(1.045);
   }
   to {
     transform: scale(1);
@@ -58,7 +140,6 @@
   }
 }
 
-/* Open status dot subtle pulse */
 .status-dot {
   animation: status-pulse 2.6s ease-in-out infinite;
 }
@@ -66,35 +147,338 @@
 @keyframes status-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 3px rgba(31, 157, 115, 0.22);
+    box-shadow: 0 0 0 3px rgba(26, 179, 134, 0.24);
   }
   50% {
-    box-shadow: 0 0 0 6px rgba(31, 157, 115, 0.08);
+    box-shadow: 0 0 0 6px rgba(26, 179, 134, 0.08);
   }
 }
 
-/* Reduced motion: instant calm visibility while keeping state transitions legible */
+body.is-tab-hidden .hero-turtle,
+body.is-tab-hidden .hero-waves svg,
+body.is-tab-hidden .status-dot {
+  animation-play-state: paused;
+}
+
+/* ---------- 3. Scroll Reveal (sekali per elemen) ---------- */
+.rv {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- 4. Paragraf Kata Scrub ---------- */
+[data-scrub-words] .scrub-word {
+  opacity: 0.24;
+  transition: opacity 0.14s linear;
+}
+
+/* ---------- 5. Penyu Berenang di Pita Ombak Scroll-Scrub ---------- */
+.wave-journey {
+  padding-block: 10px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.wave-journey-track {
+  position: relative;
+  height: 72px;
+  width: 100%;
+}
+
+.wave-journey-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.wave-base {
+  stroke: rgba(31, 180, 210, 0.2);
+}
+
+.wave-active {
+  stroke: var(--turq);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.wave-swimmer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  margin-top: -22px;
+  color: var(--turq-ink);
+  filter: drop-shadow(0 6px 12px rgba(11, 127, 156, 0.22));
+  transform: translate(10px, 38px) rotate(0deg);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.wave-swimmer svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .wave-journey-track {
+    height: 56px;
+  }
+  .wave-swimmer {
+    width: 34px;
+    height: 34px;
+    margin-left: -17px;
+    margin-top: -17px;
+  }
+}
+
+/* ---------- 6. Marker Highlight Sweep ---------- */
+.marker-hl {
+  display: inline;
+  padding-inline: 0.12em;
+  margin-inline: -0.06em;
+  border-radius: 6px;
+  background-image: linear-gradient(
+    90deg,
+    rgba(242, 208, 107, 0.65),
+    rgba(167, 232, 245, 0.6)
+  );
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 0% 42%;
+  transition: background-size 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+}
+
+.marker-hl.in {
+  background-size: 100% 42%;
+}
+
+/* ---------- 7. Spring Sway Pivot Targets ---------- */
+[data-spring-sway] .halal-logo,
+.branch-mark {
+  transform-origin: center top;
+  will-change: transform;
+}
+
+/* ---------- 8. Mode Switching Feedback ---------- */
+.mode-result.is-switching {
+  animation: mode-swap 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes mode-swap {
+  from {
+    opacity: 0.45;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- 9. Micro Tactile Press ---------- */
+[data-add-item]:active,
+.mode-btn:active,
+.side-btn:active {
+  transform: scale(0.96);
+}
+
+/* ---------- 10. Staged Hover Effects (khusus pointer halus desktop) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  /* Sapuan cahaya coastal bertahap pada tombol tanpa menggeser hitbox */
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 18%,
+      rgba(255, 255, 255, 0.3) 48%,
+      transparent 78%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .btn--ghost::before,
+  .btn--light::before {
+    background: linear-gradient(
+      115deg,
+      transparent 18%,
+      rgba(31, 180, 210, 0.16) 48%,
+      transparent 78%
+    );
+  }
+
+  .btn:hover::before,
+  .btn:focus-visible::before {
+    transform: translateX(120%);
+  }
+
+  .btn:hover svg,
+  .btn:focus-visible svg {
+    transform: translate(2px, -2px);
+    transition-delay: 0.08s;
+  }
+
+  .btn svg {
+    transition-delay: 0s;
+  }
+
+  /* Kartu konsep & promo: watermark penyu berenang pelan */
+  .concept:hover .c-turtle {
+    transform: translate(-14px, -12px) rotate(-10deg) scale(1.05);
+    opacity: 0.22;
+  }
+
+  .promo-card:hover .promo-wm {
+    transform: translate(-12px, -10px) rotate(-12deg) scale(1.06);
+    opacity: 0.2;
+  }
+
+  /* Galeri & Story tag naik halus saat foto di-zoom */
+  .ig-gallery .g-tag,
+  .story-gallery figcaption {
+    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s ease;
+  }
+
+  .ig-gallery a:hover .g-tag,
+  .story-gallery figure:hover figcaption {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* FAQ ikon plus beraksen halus */
+  .faq-list summary:hover .faq-plus {
+    background: var(--sky);
+    transform: translateY(-50%) scale(1.08);
+  }
+
+  .faq-list details[open] summary:hover .faq-plus {
+    background: var(--turq-ink);
+    transform: translateY(-50%) rotate(45deg) scale(1.08);
+  }
+
+  /* Logo halal & brand penyu responsif */
+  .brand:hover .brand-mark svg {
+    transform: rotate(-10deg) scale(1.06);
+  }
+
+  .brand-mark svg {
+    transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Facility icon gentle lift */
+  .facility-item .facility-ico {
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.22s ease;
+  }
+
+  .facility-item:hover .facility-ico {
+    transform: scale(1.08);
+    background: var(--sky);
+  }
+
+  /* Timeline steps */
+  .step .step-ico {
+    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s ease;
+  }
+
+  .step:hover .step-ico {
+    transform: translateY(-4px) scale(1.06);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* Nav link smooth hover */
+  .main-nav a:hover {
+    color: var(--deep);
+  }
+}
+
+/* ---------- 11. Reduced Motion (tenang tanpa menghapus feedback state) ---------- */
 @media (prefers-reduced-motion: reduce) {
+  .hero-title-rise .mask-word > span {
+    transform: none;
+    opacity: 1;
+    animation: none;
+  }
+
+  .squiggle-line path {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  .hero-sub,
+  .hero-actions,
+  .hero-status,
+  .hero-panel > img,
+  .hero-turtle,
+  .hero-waves .wave-back,
+  .hero-waves .wave-front,
+  .status-dot,
+  .mode-result.is-switching {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
   .rv {
     opacity: 1;
     transform: none;
     transition: none;
   }
 
-  .hero-panel > img,
-  .hero-turtle,
-  .hero-waves .wave-back,
-  .hero-waves .wave-front,
-  .status-dot {
-    animation: none;
+  [data-scrub-words] .scrub-word {
+    opacity: 1;
+    transition: none;
   }
 
-  .product-card,
+  .wave-active {
+    stroke-dashoffset: 0;
+  }
+
+  .wave-swimmer {
+    display: none;
+  }
+
+  .marker-hl {
+    background-size: 100% 42%;
+    transition: none;
+  }
+
+  .site-header {
+    transition: none;
+  }
+
+  .site-header.is-hidden {
+    transform: none;
+  }
+
+  .nav-glide-pill,
+  .scroll-progress {
+    transition: none;
+  }
+
+  .btn::before {
+    display: none;
+  }
+
   .product-media img,
   .ig-gallery img,
   .story-gallery img,
-  .branch-card,
-  .btn {
+  .concept .c-turtle,
+  .promo-wm {
     transition: none;
   }
 }
