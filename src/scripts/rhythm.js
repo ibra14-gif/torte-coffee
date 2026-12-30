@@ -44,7 +44,6 @@ export function initRhythm() {
       <div class="mode-result-head">
         <img class="mode-thumb" src="${escapeHtml(mode.drinkImage)}" alt="${escapeHtml(mode.drinkAlt)}" loading="lazy" />
         <div>
-          <span class="mode-accent-tag"><span class="dot" aria-hidden="true"></span>Rekomendasi saat ini</span>
           <h3>${escapeHtml(mode.title)}</h3>
         </div>
       </div>

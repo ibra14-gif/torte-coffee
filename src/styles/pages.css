@@ -413,23 +413,6 @@
   font-size: clamp(1.5rem, 2.8vw, 2rem);
 }
 
-.mode-accent-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--mode-accent, var(--teal-ink));
-  margin-bottom: 4px;
-}
-
-.mode-accent-tag .dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--mode-accent, var(--teal-ink));
-}
-
 .mode-desc {
   color: var(--muted);
   line-height: 1.62;
