@@ -80,7 +80,9 @@ export const MENU_ITEMS = [
     price: 15000,
     priceLabel: "15K",
     category: "kopi",
-    group: "Coffee"
+    group: "Coffee",
+    image: "./assets/images/menu/espresso.jpg",
+    alt: "Cangkir keramik putih kecil berisi espresso pekat dengan crema keemasan di atas meja kayu oak"
   },
   {
     id: "americano-long-black",
@@ -88,7 +90,9 @@ export const MENU_ITEMS = [
     price: 20000,
     priceLabel: "20K",
     category: "kopi",
-    group: "Coffee"
+    group: "Coffee",
+    image: "./assets/images/menu/americano-long-black.jpg",
+    alt: "Gelas rocks pendek beralur berisi es Americano amber gelap dengan es batu besar dan crema tipis"
   },
   {
     id: "piccolo",
@@ -96,7 +100,9 @@ export const MENU_ITEMS = [
     price: 23000,
     priceLabel: "23K",
     category: "kopi",
-    group: "Coffee"
+    group: "Coffee",
+    image: "./assets/images/menu/piccolo.jpg",
+    alt: "Gelas kaca gibraltar kecil berisi Piccolo latte panas dengan latte art tulip lembut"
   },
   {
     id: "magic",
@@ -104,7 +110,9 @@ export const MENU_ITEMS = [
     price: 27000,
     priceLabel: "27K",
     category: "kopi",
-    group: "Coffee"
+    group: "Coffee",
+    image: "./assets/images/menu/magic.jpg",
+    alt: "Cangkir tulip keramik putih berisi kopi Magic hangat dengan micro-foam mengilap dan latte art rosetta"
   },
   {
     id: "flat-white",
@@ -112,7 +120,9 @@ export const MENU_ITEMS = [
     price: 27000,
     priceLabel: "27K",
     category: "kopi",
-    group: "Coffee"
+    group: "Coffee",
+    image: "./assets/images/menu/flat-white.jpg",
+    alt: "Cangkir keramik putih matte berisi Flat White dengan micro-foam halus dan latte art hati"
   },
   {
     id: "cappuccino",
@@ -120,7 +130,9 @@ export const MENU_ITEMS = [
     price: 27000,
     priceLabel: "27K",
     category: "kopi",
-    group: "Coffee"
+    group: "Coffee",
+    image: "./assets/images/menu/cappuccino.jpg",
+    alt: "Cangkir keramik hangat berisi Cappuccino dengan foam lembut, latte art rosetta, dan taburan tipis kakao"
   },
   {
     id: "latte",
@@ -128,7 +140,9 @@ export const MENU_ITEMS = [
     price: 27000,
     priceLabel: "27K",
     category: "kopi",
-    group: "Coffee"
+    group: "Coffee",
+    image: "./assets/images/menu/latte.jpg",
+    alt: "Gelas kaca tinggi berisi es Caffe Latte dengan susu dingin berlapis espresso keemasan"
   },
   {
     id: "classic-affogato",
@@ -136,7 +150,9 @@ export const MENU_ITEMS = [
     price: 27000,
     priceLabel: "27K",
     category: "kopi",
-    group: "Coffee"
+    group: "Coffee",
+    image: "./assets/images/menu/classic-affogato.jpg",
+    alt: "Mangkuk kaca bening berisi scoop gelato vanila disiram shot espresso hangat dengan crema keemasan"
   },
   {
     id: "split-shot",
@@ -144,7 +160,9 @@ export const MENU_ITEMS = [
     price: 28000,
     priceLabel: "28K",
     category: "kopi",
-    group: "Coffee"
+    group: "Coffee",
+    image: "./assets/images/menu/split-shot.jpg",
+    alt: "Set cicip kopi Split Shot berisi satu demitasse espresso dan satu piccolo latte di atas nampan kayu"
   },
 
   /* ---------- Kopi: Signature Coffee ---------- */
@@ -166,7 +184,9 @@ export const MENU_ITEMS = [
     price: 27000,
     priceLabel: "27K",
     category: "kopi",
-    group: "Signature Coffee"
+    group: "Signature Coffee",
+    image: "./assets/images/menu/java-nira.jpg",
+    alt: "Segelas es kopi susu gula aren Java Nira berlapis sirup nira amber, susu dingin, dan espresso"
   },
   {
     id: "torte-mocha-malt",
@@ -194,7 +214,9 @@ export const MENU_ITEMS = [
     price: 29000,
     priceLabel: "29K",
     category: "kopi",
-    group: "Signature Coffee"
+    group: "Signature Coffee",
+    image: "./assets/images/menu/salted-caramel.jpg",
+    alt: "Segelas es kopi Salted Caramel dengan lelehan karamel keemasan, foam lembut, dan sea salt"
   },
   {
     id: "pistachio-latte",
@@ -202,7 +224,9 @@ export const MENU_ITEMS = [
     price: 29000,
     priceLabel: "29K",
     category: "kopi",
-    group: "Signature Coffee"
+    group: "Signature Coffee",
+    image: "./assets/images/menu/pistachio-latte.jpg",
+    alt: "Segelas es Pistachio Latte berlapis susu hijau pistachio, espresso, foam, dan taburan kacang pistachio"
   },
 
   /* ---------- Non-kopi: Milk Base ---------- */
